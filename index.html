@@ -212,6 +212,7 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 .ai-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
 .ai-chip b{color:#ffd166;font-weight:700}
 .ai-adv .ai-note{font-size:12px;color:rgba(255,255,255,.88);margin:12px 0 0}
+.app-ver{margin:14px auto 0;width:fit-content;max-width:100%;background:var(--accent);color:#fff;border-radius:999px;padding:7px 18px;font-size:13px;font-weight:700;letter-spacing:.02em;text-align:center}
 </style>
 <script src="assets-0.js"></script><script src="assets-1.js"></script><script src="assets-2.js"></script><script src="assets-3.js"></script><script src="assets-4.js"></script><script src="assets-5.js"></script><script src="assets-6.js"></script><script src="assets-7.js"></script><script src="assets-8.js"></script><script src="assets-9.js"></script><script src="assets-10.js"></script>
 </head>
@@ -243,6 +244,8 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 <nav class="bottomnav" aria-label="Main tabs"><div class="row" id="bottomnav"></div></nav>
 <script>
 "use strict";
+/* App Development Version: bump this number every time a new function is added to the app. It shows at the bottom of the Sync tab, under the App Development by card. */
+var APP_VERSION="v1.5";
 var TABS=[
  {id:"profile",label:"Profile",full:"Product Profile",icon:"▦"},
  {id:"ai",label:"AI",full:"AI Features",icon:"✦"},
@@ -1097,11 +1100,11 @@ function syncTab(){
     +'</dl></section>'
     +'<section class="credit" aria-label="App development credit">'
     +'<p class="l">App Development by</p>'
-    +'<img class="avatar" src="+__A[120]+" alt="Muhammad AR Ali" width="112" height="112">'
+    +'<img class="avatar" src="'+__A[120]+'" alt="Muhammad AR Ali" width="112" height="112">'
     +'<p class="name">Muhammad AR Ali</p>'
     +'<p class="role">Head Of Product and Training</p>'
     +'<p class="org">TECNO Bangladesh</p></section>'
-    +'';
+    +'<p class="app-ver">App Development Ver · '+esc(APP_VERSION)+'</p>';
 }
 function render(){
   renderNav();renderKpis();
