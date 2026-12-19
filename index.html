@@ -53,12 +53,18 @@ h1{font-size:17px;margin:0;line-height:1.2;color:var(--deep);font-weight:700;whi
 .models{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media(min-width:640px){.models{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1024px){.models{grid-template-columns:repeat(6,1fr)}}
-.model{overflow:hidden;border-radius:16px;background:var(--surface);box-shadow:0 1px 4px rgba(18,39,94,.10);text-align:center;padding:0}
-.model.on{outline:3px solid var(--accent)}
-.model img,.model .noimg{height:96px;width:100%;object-fit:contain;background:#fff;display:block}
+.model{display:flex;flex-direction:column;align-self:stretch;height:100%;overflow:hidden;border-radius:16px;background:var(--surface);box-shadow:0 1px 4px rgba(18,39,94,.10);text-align:center;padding:0}
+/* Selected card itself carries the blue fill, so the price area stays
+   blue right down to the bottom edge even when a shorter name (e.g.
+   POP 20C) leaves the caption shorter than its row neighbours. */
+.model.on{outline:3px solid var(--accent);background:linear-gradient(90deg,#1740d4,#022ec0)}
+.model img,.model .noimg{flex-shrink:0;height:96px;width:100%;object-fit:contain;background:#fff;display:block}
 @media(min-width:640px){.model img,.model .noimg{height:112px}}
 .model .noimg{display:flex;align-items:center;justify-content:center;font-size:24px}
-.model .cap{display:block;padding:8px 6px;font-size:12px;font-weight:700;line-height:1.3}
+.model .cap{flex:1 1 auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px;font-size:12px;font-weight:700;line-height:1.3}
+/* On phones a two-line neighbour name makes the row taller; keep every
+   caption at least that tall so the blue fill never falls short. */
+@media(max-width:639px){.model .cap{min-height:64px}}
 .model.on .cap{background:linear-gradient(90deg,#1740d4,#022ec0);color:#fff}
 .model .pr{display:block;color:var(--accent)}
 .model.on .pr{color:#fff}
@@ -198,6 +204,14 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 .bottomnav .lb{font-size:11px;line-height:1;font-weight:600}
 .bottomnav button.on .lb{font-weight:800}
 .empty{font-size:14px;color:var(--dim);margin-top:12px}
+.ai-adv{margin-top:16px;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(135deg,#1740d4,#0535ce 55%,#022ec0);box-shadow:0 4px 16px rgba(23,64,212,.25)}
+@media(min-width:640px){.ai-adv{padding:20px}}
+.ai-adv h3{margin:0;font-size:16px}
+.ai-adv .ai-sub{color:#ffd166;font-weight:700;font-size:13px;margin:4px 0 0}
+.ai-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ai-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.ai-chip b{color:#ffd166;font-weight:700}
+.ai-adv .ai-note{font-size:12px;color:rgba(255,255,255,.88);margin:12px 0 0}
 </style>
 <script src="assets-0.js"></script><script src="assets-1.js"></script><script src="assets-2.js"></script><script src="assets-3.js"></script><script src="assets-4.js"></script><script src="assets-5.js"></script><script src="assets-6.js"></script><script src="assets-7.js"></script><script src="assets-8.js"></script><script src="assets-9.js"></script><script src="assets-10.js"></script>
 </head>
@@ -661,8 +675,9 @@ function dspList(tab,c){
   function row(re){for(var i=0;i<tab.rows.length;i++){var r=normRow(tab.rows[i]);
     if(re.test(String(r[0]||"").trim().toLowerCase()))return r;}return[];}
   function vals(re){var r=row(re);return[String(r[1]||""),String(r[c]||"")];}
-  function ipMax(v){var ns=String(v).match(/ip\s?(\d{2})/gi);if(!ns)return null;
-    return Math.max.apply(null,ns.map(function(x){return Number(x.replace(/\D/g,""));}));}
+  function ipMax(v){if(!/ip/i.test(String(v)))return null;
+    var ns=String(v).match(/\d{2}/g);if(!ns)return null;
+    return Math.max.apply(null,ns.map(Number));}
   function rankNet(v){return /5g/i.test(v)?2:/4g/i.test(v)?1:0;}
   function rankFp(v){return /in[- ]?(display|screen)/i.test(v)?2:/side/i.test(v)?1:0;}
   var price=vals(/^new price/),thick=vals(/^thickness/),weight=vals(/^weight/),os=vals(/^os$/),
@@ -690,12 +705,18 @@ function dspList(tab,c){
     watt:firstNum(watt[1],/(\d+)\s*w/i)||firstNum(batt[1],/(\d+)\s*w\b/i),
     ram:firstNum(ram[1],/(\d+)\s*gb/i),ip:ipMax(ip[1]),net:rankNet(net[1]),fp:rankFp(sec[1]),
     antutu:firstNum(nano[1],/antutu\s*11:\s*([\d,]+)/i)};
+  var dispRow=vals(/^(display( size)?|rr)$/);
+  var tecnoCurved=/curved/i.test(dispRow[0])||/curved/i.test(String(kspRow[1]||""));
+  var tecnoSpeaker=tab.rows.map(function(r){return String(normRow(r)[1]||"");}).join(" ")
+    +" "+String(kspRow[1]||"");
   function real(item){
     var x=" "+item.toLowerCase()+" ";
     var neg=/\b(no|not|lower|low|poor|old|bulky|thick\w*|weight\w*|heavy|flat|backdated|single|lack\w*|less|without|missing)\b/.test(x)
       ||/\bhigh(er)? price\b/.test(x);
     var m;
     if(/\bhigh(er)? price\b/.test(x))return C.price>T.price;
+    if(/flat display/.test(x))return tecnoCurved;
+    if(/single speaker/.test(x))return /dual|dts/i.test(tecnoSpeaker);
     if(/display|amoled|oled|screen/.test(x)&&!neg&&!/fingerprint/.test(x))return false;
     m=x.match(/(\d+)\s*mah/);
     if(m)return T.mah!==null&&Number(m[1])<T.mah;
@@ -751,7 +772,41 @@ function dspList(tab,c){
       return !!ca&&!!cb&&ca[0]===cb[0]&&cb[1]<ca[1];}
     return neg;
   }
-  return items.filter(real);
+  /* Bare spec points ("7700mAh battery + 45W Turbo Charging", "120Hz",
+     "IP65 dust & water resistance") are genuine disadvantages only
+     because TECNO is higher; label them so they never read as a
+     competitor advantage in the red card. A "Lower Battery" point
+     whose capacity is equal/higher but charging is slower is
+     rewritten as the charging point it really is. */
+  function annotate(item){
+    var x=item.toLowerCase(),m;
+    if(/battery/.test(x)&&C.mah!==null&&T.mah!==null&&C.mah>=T.mah
+      &&C.watt!==null&&T.watt!==null&&C.watt<T.watt)
+      return "Lower charging: "+C.watt+"W (TECNO "+T.watt+"W)";
+    if(/\b(no|not|lower|low|poor|old|backdated|single|lack\w*|without|missing|flat|bulky|thick\w*|heavy|weight\w*)\b/.test(x))
+      return item;
+    m=x.match(/(\d+)\s*mah/);
+    if(m&&T.mah!==null)return "Lower battery: "+m[1]+"mAh (TECNO "+T.mah+"mAh)";
+    m=x.match(/ip\s?(\d{2})/);
+    if(m&&T.ip!==null)return "Lower IP rating: IP"+m[1]+" (TECNO IP"+T.ip+")";
+    m=x.match(/android\s*(\d+)/);
+    if(m&&T.android!==null)return "Old Android "+m[1]+" (TECNO Android "+T.android+")";
+    m=x.match(/(\d+)\s*hz/);
+    if(m&&T.hz!==null)return "Lower refresh rate: "+m[1]+"Hz (TECNO "+T.hz+"Hz)";
+    m=x.match(/(\d+)\s*w\b/);
+    if(m&&T.watt!==null)return "Lower charging: "+m[1]+"W (TECNO "+T.watt+"W)";
+    m=x.match(/(\d+)\s*gb\s*ram/);
+    if(m&&T.ram!==null)return "Lower RAM: "+m[1]+"GB (TECNO "+T.ram+"GB)";
+    m=x.match(/(\d+)\s*mp/);
+    if(m){var front=/front|selfie/.test(x),tmp=front?T.frontMp:T.rearMp;
+      if(tmp!==null)return "Lower MP "+(front?"front ":"")+"camera: "+m[1]+"MP (TECNO "+tmp+"MP)";}
+    if(/cpu|processor/.test(x))
+      return "Lower grade CPU: "+item.replace(/\s*(cpu|processore?)\.?$/i,"");
+    if(/^\s*[45]g\b/.test(x)&&T.net===2)
+      return item.replace(/\.$/,"")+" only (TECNO 5G)";
+    return item;
+  }
+  return items.filter(real).map(annotate);
 }
 
 var tabs=DATA.tabs;
@@ -865,6 +920,45 @@ function aiTab(info){
   if(!feats.length)h+='<p class="empty">এই search-এ কোনো AI Feature পাওয়া যাচ্ছে না। অন্য নামে search করে দেখুন।</p>';
   return h;
 }
+/* TECNO Advantage card: highlighted AI function names for the selected
+   TECNO model. Model-specific AI names from its KSP come first, then the
+   series AI functions (same list as the AI tab). */
+function aiAdvantageCard(info){
+  var series=seriesOf(info.model);
+  /* Only CAMON/POVA/SPARK have a verified series AI list in this app.
+     POP and MEGAPAD must not borrow another series' functions; they
+     show only AI names verified in their own KSP, or an honest note. */
+  var names=(series==="CAMON"||series==="POVA"||series==="SPARK")
+    ?AI_FEATURES.filter(function(f){return f.series.indexOf(series)>-1;})
+      .map(function(f){return f.name;})
+    :[];
+  var extras=kspList(info.ksp).filter(function(k){
+      return /\bai\b|ella|flash ?snap|\bal key\b/i.test(k)
+        &&!/^tecno ai$/i.test(k)&&!/ai camera/i.test(k)&&!/rain responsive/i.test(k);
+    }).map(function(k){
+      if(/flash ?snap/i.test(k)&&/exciting/i.test(k))return "AI FlashSnap";
+      if(/a[il] key/i.test(k))return "AI Key";
+      if(/^ella\b/i.test(k))return "Ella AI";
+      return fix(k.replace(/\.$/,"").replace(/\(/g," (")
+        .replace(/\bAl\b/g,"AI").replace(/Mood light/i,"Mood Light"));
+    });
+  var all=[];
+  extras.concat(names).forEach(function(n){
+    var key=normKey(n);
+    var dup=all.some(function(a){var ak=normKey(a);
+      return ak===key||ak.indexOf(key)>-1||key.indexOf(ak)>-1;});
+    if(!dup)all.push(n);
+  });
+  return '<section class="ai-adv" aria-label="TECNO AI advantage">'
+    +'<h3>TECNO \u2B50 Advantage \u00B7 '+esc(info.model.replace(/\bcurve\b/i,"Curve"))+'</h3>'
+    +'<p class="ai-sub">Highlighted AI Function</p>'
+    +(all.length
+      ?'<div class="ai-chips">'+all.map(function(n){
+          return '<span class="ai-chip"><b aria-hidden="true">\u2B50</b> '+esc(n)+'</span>';
+        }).join("")+'</div>'
+      :'<p class="ai-note">\u098F\u0987 model-\u098F\u09B0 Highlighted AI Function sheet-\u098F verified \u09A6\u09C7\u0993\u09AF\u09BC\u09BE \u09A8\u09C7\u0987\u0964 Customer-\u0995\u09C7 promise \u09A6\u09C7\u0993\u09AF\u09BC\u09BE\u09B0 \u0986\u0997\u09C7 exact unit-\u098F AI function check \u0995\u09B0\u09C7 \u09A8\u09BF\u09A8\u0964</p>')
+    +'<p class="ai-note">Demo \u09A6\u09C7\u0993\u09AF\u09BC\u09BE\u09B0 \u0986\u0997\u09C7 exact model \u0986\u09B0 variant-\u098F feature-\u099F\u09BE \u0986\u099B\u09C7 \u0995\u09BF\u09A8\u09BE Verify \u0995\u09B0\u09C7 \u09A8\u09BF\u09A8\u0964 AI tab-\u098F \u09AA\u09CD\u09B0\u09A4\u09BF\u099F\u09BE feature-\u098F\u09B0 Picture Example \u0986\u09B0 Demo \u0986\u099B\u09C7\u0964</p></section>';
+}
 function benchTab(tab){
   var info=modelInfo(tab);
   var brandRow=rowOf(tab,function(l){return l.indexOf("brand")===0;})||[];
@@ -906,6 +1000,7 @@ function benchTab(tab){
         ?dsp.map(function(x){return '<li>✕ '+esc(x)+'</li>';}).join("")
         :'<li>Verified disadvantage point নেই। নিচের spec table থেকে TECNO-র advantage point বলুন।</li>')+'</ul></section>'
     +'</div>';
+  h+=aiAdvantageCard(info);
   h+='<section class="cmp" aria-label="Side by side comparison">'
     +'<div class="cmp-head"><span>Spec</span><span>TECNO '+esc(info.model)+'</span><span>'+esc(compName)+'</span></div>'
     +'<div class="legend"><span><i class="g"></i>TECNO Advantage</span><span><i class="r"></i>Competitor Disadvantage</span><span class="dim">Highlight নেই = equal / competitor এগিয়ে</span></div>'
