@@ -146,6 +146,14 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 .vscard.lose{border-color:#f43f5e;background:#fff1f2}
 .vscard h3{margin:0;font-size:15px}
 .vscard .big{font-size:18px;font-weight:700;margin:4px 0 0}
+.ai-adv{margin-top:16px;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(135deg,#1740d4,#0535ce 55%,#022ec0);box-shadow:0 4px 16px rgba(23,64,212,.25)}
+@media(min-width:640px){.ai-adv{padding:20px}}
+.ai-adv h3{margin:0;font-size:16px}
+.ai-adv .ai-sub{color:#ffd166;font-weight:700;font-size:13px;margin:4px 0 0}
+.ai-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ai-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.ai-chip b{color:#ffd166;font-weight:700}
+.ai-adv .ai-note{font-size:12px;color:rgba(255,255,255,.88);margin:12px 0 0}
 .cmp{margin-top:16px;background:var(--surface);border-radius:24px;overflow:hidden;box-shadow:0 1px 4px rgba(18,39,94,.08)}
 .cmp-head{display:grid;grid-template-columns:30% 35% 35%;background:linear-gradient(90deg,#1740d4,#022ec0);color:#fff;padding:12px;font-size:13px;font-weight:700;gap:4px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;border-bottom:1px solid var(--border);padding:8px 12px;font-size:11px;font-weight:700}
@@ -194,7 +202,34 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 .credit .name{font-size:20px;font-weight:800;color:var(--deep);margin:10px 0 0}
 .credit .role{font-size:14px;font-weight:700;color:var(--accent);margin:2px 0 0}
 .credit .org{font-size:14px;font-weight:600;color:var(--dim);margin:0}
-.small-note{margin:14px 8px 0;text-align:center;font-size:11px;line-height:1.5;color:var(--dim)}
+.app-ver{margin:14px auto 0;width:fit-content;max-width:100%;background:var(--accent);color:#fff;border-radius:999px;padding:7px 18px;font-size:13px;font-weight:700;letter-spacing:.02em;text-align:center}
+.feedback{margin-top:16px;border:2px solid var(--accent);background:var(--surface);border-radius:24px;padding:20px;box-shadow:0 1px 4px rgba(18,39,94,.08)}
+.feedback h3{margin:0;font-size:18px;font-weight:800;color:var(--deep)}
+.feedback .fb-sub{margin:4px 0 0;font-size:13px;color:var(--dim);font-weight:600}
+.feedback label{display:block;margin-top:16px;font-size:14px;font-weight:800;color:var(--deep)}
+.feedback input{margin-top:6px;width:100%;border:1.5px solid var(--border);background:#fff;border-radius:12px;padding:11px 14px;font-size:16px;outline:none;color:var(--text)}
+.feedback input:focus{border-color:var(--accent)}
+.feedback textarea{margin-top:6px;width:100%;min-height:104px;resize:vertical;border:1.5px solid var(--border);background:#fff;border-radius:12px;padding:11px 14px;font-size:16px;line-height:1.55;font-family:inherit;outline:none;color:var(--text)}
+.feedback textarea:focus{border-color:var(--accent)}
+.feedback textarea::placeholder{color:#8aa0c8}
+.fb-hint{margin:6px 0 0;font-size:12.5px;color:var(--dim);font-weight:600;line-height:1.5}
+.fb-count{float:right;font-weight:700;color:var(--dim)}
+.fb-written{margin:12px 0 0;background:#eef3ff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.6;color:var(--deep2);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.fb-stars{display:flex;justify-content:center;gap:2px;margin-top:6px}
+.fb-stars button{width:48px;height:52px;padding:0;font-size:38px;line-height:1;color:#c9d6f2;border-radius:12px}
+.fb-stars button.on{color:#f59e0b;text-shadow:0 2px 8px rgba(245,158,11,.45)}
+.fb-stars button:focus-visible,.feedback input:focus-visible,.feedback textarea:focus-visible,.fb-submit:focus-visible{outline:3px solid rgba(23,64,212,.45);outline-offset:2px}
+.fb-rate-txt{text-align:center;margin:2px 0 0;font-size:14px;font-weight:800;color:var(--accent);min-height:20px}
+.fb-submit{margin-top:14px;width:100%;min-height:54px;border-radius:16px;background:linear-gradient(90deg,#1740d4,#022ec0);color:#fff;font-size:17px;font-weight:800;padding:0 24px}
+.fb-status{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.55}
+.fb-status.ok{background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7}
+.fb-status.err{background:#fff1f2;color:#be123c;border:1px solid #fda4af}
+.fb-submit:disabled{opacity:.65;cursor:wait}
+.fb-thanks{text-align:center}
+.fb-check{width:56px;height:56px;margin:0 auto 10px;border-radius:999px;background:#10b981;color:#fff;font-size:30px;font-weight:800;line-height:56px}
+.fb-stars-static span{width:48px;height:52px;font-size:38px;line-height:52px;color:#c9d6f2}
+.fb-stars-static span.on{color:#f59e0b;text-shadow:0 2px 8px rgba(245,158,11,.45)}
+.fb-again{background:#e3ecff;color:var(--deep2)}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(23,64,212,.12);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .bottomnav .row{display:grid;grid-template-columns:repeat(6,1fr)}
 .bottomnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:6px 2px;color:#5b6b8c}
@@ -204,15 +239,6 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 .bottomnav .lb{font-size:11px;line-height:1;font-weight:600}
 .bottomnav button.on .lb{font-weight:800}
 .empty{font-size:14px;color:var(--dim);margin-top:12px}
-.ai-adv{margin-top:16px;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(135deg,#1740d4,#0535ce 55%,#022ec0);box-shadow:0 4px 16px rgba(23,64,212,.25)}
-@media(min-width:640px){.ai-adv{padding:20px}}
-.ai-adv h3{margin:0;font-size:16px}
-.ai-adv .ai-sub{color:#ffd166;font-weight:700;font-size:13px;margin:4px 0 0}
-.ai-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ai-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
-.ai-chip b{color:#ffd166;font-weight:700}
-.ai-adv .ai-note{font-size:12px;color:rgba(255,255,255,.88);margin:12px 0 0}
-.app-ver{margin:14px auto 0;width:fit-content;max-width:100%;background:var(--accent);color:#fff;border-radius:999px;padding:7px 18px;font-size:13px;font-weight:700;letter-spacing:.02em;text-align:center}
 </style>
 <script src="assets-0.js"></script><script src="assets-1.js"></script><script src="assets-2.js"></script><script src="assets-3.js"></script><script src="assets-4.js"></script><script src="assets-5.js"></script><script src="assets-6.js"></script><script src="assets-7.js"></script><script src="assets-8.js"></script><script src="assets-9.js"></script><script src="assets-10.js"></script>
 </head>
@@ -244,8 +270,25 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 <nav class="bottomnav" aria-label="Main tabs"><div class="row" id="bottomnav"></div></nav>
 <script>
 "use strict";
-/* App Development Version: bump this number every time a new function is added to the app. It shows at the bottom of the Sync tab, under the App Development by card. */
-var APP_VERSION="v1.5";
+/* App Development Version: bump this number every time a new function
+   is added to the app. It shows at the bottom of the Sync tab, under
+   the App Development by card. */
+var APP_VERSION="v1.6";
+/* App feedback (Sync tab): Company ID + 1-6 star rating, saved to
+   Ali's separate Google Sheet through this Google Form's response
+   endpoint (FormData entries below; the linked Sheet adds Timestamp).
+   Written feedback box (BP writes what would make the app better) is
+   BACK WORK ONLY for now: fully wired to the Form entry below, but
+   hidden. Earliest activation is 2027-01-19 (Asia/Dhaka), and only
+   after Ali confirms: ask him first, then set
+   WRITTEN_FEEDBACK_ENABLED=true. Until then only Company ID + star
+   feedback shows and submits. */
+var FEEDBACK_ENDPOINT="https://docs.google.com/forms/d/e/1FAIpQLScgLJwXM5-ZvvRn8jz8GhYIdPbI_q0TK9Ivnc56rAyohbuGqw/formResponse";
+var FB_ENTRY_ID="entry.1549373790",FB_ENTRY_STARS="entry.1647054775",FB_ENTRY_TEXT="entry.419576643";
+var WRITTEN_FEEDBACK_FROM=new Date("2027-01-19T00:00:00+06:00").getTime();
+var WRITTEN_FEEDBACK_ENABLED=false;
+function writtenFeedbackOn(){return WRITTEN_FEEDBACK_ENABLED&&!!FB_ENTRY_TEXT&&Date.now()>=WRITTEN_FEEDBACK_FROM;}
+var fbId="",fbRating=0,fbText="",fbStatus=null,fbSending=false,fbDone=null;
 var TABS=[
  {id:"profile",label:"Profile",full:"Product Profile",icon:"▦"},
  {id:"ai",label:"AI",full:"AI Features",icon:"✦"},
@@ -1087,6 +1130,38 @@ function refreshButtonHtml(){
     return '<button type="button" class="refresh is-done" id="refreshBtn" aria-live="polite"><span class="refresh-icon" aria-hidden="true">✓</span><span>Refresh Complete / হয়ে গেছে</span></button>';
   return '<button type="button" class="refresh" id="refreshBtn"><span class="refresh-icon" aria-hidden="true">⟳</span><span>Refresh / নতুন Data Check করুন</span></button>';
 }
+function feedbackHtml(){
+  if(fbDone){
+    var shown="";
+    for(var j=1;j<=6;j++)shown+='<span class="'+(j<=fbDone.rating?"on":"")+'" aria-hidden="true">\u2605</span>';
+    return '<section class="feedback fb-thanks" aria-label="App feedback submitted">'
+      +'<p class="fb-check" aria-hidden="true">\u2713</p>'
+      +'<h3>ধন্যবাদ!</h3>'
+      +'<p class="fb-sub">আপনার feedback submit হয়ে গেছে।</p>'
+      +'<div class="fb-stars fb-stars-static" aria-label="Rating '+fbDone.rating+' out of 6 stars">'+shown+'</div>'
+      +'<p class="fb-rate-txt">Company ID: '+esc(fbDone.id)+' \u00B7 '+fbDone.rating+' / 6 \u2B50</p>'
+      +(fbDone.text?'<p class="fb-written">'+esc(fbDone.text)+'</p>':"")
+      +'<button type="button" class="fb-submit fb-again" id="fbAgain">আরেকটা Feedback দিন</button></section>';
+  }
+  var stars="";
+  for(var i=1;i<=6;i++)
+    stars+='<button type="button" data-star="'+i+'" role="radio" aria-checked="'+(fbRating===i)+'" aria-label="'+i+' star" class="'+(i<=fbRating?"on":"")+'">\u2605</button>';
+  var h='<section class="feedback" aria-label="App feedback"><h3>App Feedback \u2B50</h3>'
+    +'<p class="fb-sub">App-টা ব্যবহার করে কেমন লাগল, আপনার মতামত দিন।</p>'
+    +'<label for="fbId">Your Company ID :</label>'
+    +'<input id="fbId" type="text" inputmode="numeric" autocomplete="off" placeholder="Company ID লিখুন" value="'+esc(fbId)+'">'
+    +'<label id="fbRateLabel">Rating দিন (1 \u2013 6 \u2B50)</label>'
+    +'<div class="fb-stars" role="radiogroup" aria-labelledby="fbRateLabel">'+stars+'</div>'
+    +'<p class="fb-rate-txt" id="fbRateTxt" aria-live="polite">'+(fbRating?fbRating+" / 6 \u2B50":"")+'</p>'
+    +(writtenFeedbackOn()
+      ?'<label for="fbText">কী হলে app-টা আরও ভালো হবে?</label>'
+      +'<textarea id="fbText" rows="4" maxlength="1000" placeholder="App development নিয়ে আপনার মতামত লিখুন। কোন function থাকলে, বা কী change হলে আপনার কাজ সহজ হবে?">'+esc(fbText)+'</textarea>'
+      +'<p class="fb-hint">লিখে জানান, আপনার মতামত অনুযায়ী app development হবে।<span class="fb-count" id="fbCount">'+fbText.length+' / 1000</span></p>'
+      :"")
+    +'<button type="button" class="fb-submit" id="fbSubmit"'+(fbSending?' disabled aria-busy="true"':"")+'>'+(fbSending?"Submitting\u2026 / পাঠানো হচ্ছে\u2026":"Submit Feedback")+'</button>';
+  if(fbStatus)h+='<p class="fb-status '+fbStatus.kind+'" role="status">'+esc(fbStatus.text)+'</p>';
+  return h+'</section>';
+}
 function syncTab(){
   var s=stats();
   return '<section class="sync-hero" aria-label="Sync update"><h2>Competitive Benchmark Sync</h2>'
@@ -1098,6 +1173,7 @@ function syncTab(){
     +'<div><dt>TECNO Models</dt><dd>'+tabs.length+'টা model</dd></div>'
     +'<div><dt>Total Products</dt><dd>'+s.products+'টা · Available '+s.available+' · Stock Out '+s.stockOut+'</dd></div>'
     +'</dl></section>'
+    +feedbackHtml()
     +'<section class="credit" aria-label="App development credit">'
     +'<p class="l">App Development by</p>'
     +'<img class="avatar" src="'+__A[120]+'" alt="Muhammad AR Ali" width="112" height="112">'
@@ -1120,7 +1196,7 @@ function render(){
   document.getElementById("app").innerHTML=h;
 }
 document.addEventListener("click",function(e){
-  var el=e.target.closest?e.target.closest("[data-tab],[data-model],[data-comp],[data-ai],[data-tech],#refreshBtn"):null;
+  var el=e.target.closest?e.target.closest("[data-tab],[data-model],[data-comp],[data-ai],[data-tech],[data-star],#refreshBtn,#fbSubmit,#fbAgain"):null;
   if(!el)return;
   if(el.id==="refreshBtn"){
     if(refreshPhase==="refreshing")return;
@@ -1134,6 +1210,56 @@ document.addEventListener("click",function(e){
     });});
     return;
   }
+  if(el.hasAttribute("data-star")){
+    fbRating=Number(el.getAttribute("data-star"));fbStatus=null;
+    var btns=document.querySelectorAll(".fb-stars button");
+    for(var i=0;i<btns.length;i++){
+      var n=Number(btns[i].getAttribute("data-star"));
+      btns[i].className=n<=fbRating?"on":"";
+      btns[i].setAttribute("aria-checked",n===fbRating?"true":"false");
+    }
+    var rt=document.getElementById("fbRateTxt");if(rt)rt.textContent=fbRating+" / 6 \u2B50";
+    var st=document.querySelector(".fb-status");if(st)st.remove();
+    return;
+  }
+  if(el.id==="fbAgain"){fbDone=null;fbId="";fbRating=0;fbText="";fbStatus=null;render();return;}
+  if(el.id==="fbSubmit"){
+    if(fbSending)return;
+    var inp=document.getElementById("fbId");
+    fbId=inp?inp.value.trim():"";
+    var txt=document.getElementById("fbText");
+    fbText=txt?txt.value.trim():"";
+    if(!fbId){fbStatus={kind:"err",text:"আগে আপনার Company ID লিখুন।"};render();var f=document.getElementById("fbId");if(f)f.focus();return;}
+    if(!fbRating){fbStatus={kind:"err",text:"1 \u2013 6-এর মধ্যে star select করুন।"};render();return;}
+    if(!FEEDBACK_ENDPOINT){
+      fbStatus={kind:"err",text:"Feedback system এখনো setup হয়নি। একটু পরে আবার try করুন।"};
+      render();return;
+    }
+    fbSending=true;fbStatus=null;render();
+    var sentId=fbId,sentStars=fbRating,sentText=writtenFeedbackOn()?fbText:"";
+    var fd=new FormData();
+    fd.append(FB_ENTRY_ID,sentId);
+    fd.append(FB_ENTRY_STARS,String(sentStars));
+    if(writtenFeedbackOn())fd.append(FB_ENTRY_TEXT,sentText);
+    /* Google Form response endpoint; no-cors because the response is
+       opaque cross-origin. One row lands in Ali's feedback Google
+       Sheet: Timestamp | Company ID | Stars | Written feedback
+       (written text only once that box is enabled, see above). */
+    fetch(FEEDBACK_ENDPOINT,{
+      method:"POST",
+      mode:"no-cors",
+      body:fd
+    }).then(function(){
+      fbSending=false;
+      fbDone={id:sentId,rating:sentStars,text:sentText};
+      fbStatus=null;render();
+    }).catch(function(){
+      fbSending=false;
+      fbStatus={kind:"err",text:"Feedback পাঠানো যায়নি। Internet check করে আবার Submit করুন।"};
+      render();
+    });
+    return;
+  }
   if(el.hasAttribute("data-tab")){state.tab=el.getAttribute("data-tab");render();window.scrollTo(0,0);}
   else if(el.hasAttribute("data-model")){state.modelIdx=Number(el.getAttribute("data-model"));state.compIdx=2;render();}
   else if(el.hasAttribute("data-comp")){state.compIdx=Number(el.getAttribute("data-comp"));render();}
@@ -1141,6 +1267,11 @@ document.addEventListener("click",function(e){
   else if(el.hasAttribute("data-tech")){var no=Number(el.getAttribute("data-tech"));state.openTech=state.openTech===no?null:no;render();}
 });
 document.getElementById("search").addEventListener("input",function(e){state.search=e.target.value;render();});
+document.addEventListener("input",function(e){
+  if(!e.target)return;
+  if(e.target.id==="fbId")fbId=e.target.value;
+  if(e.target.id==="fbText"){fbText=e.target.value;var c=document.getElementById("fbCount");if(c)c.textContent=fbText.length+" / 1000";}
+});
 render();
 if(refreshPhase==="refreshing"){
   var finishRefresh=function(){
