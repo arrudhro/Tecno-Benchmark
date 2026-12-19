@@ -236,11 +236,12 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 .fb-again{background:#e3ecff;color:var(--deep2)}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(23,64,212,.12);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .bottomnav .row{display:grid;grid-template-columns:repeat(6,1fr)}
-.bottomnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:6px 2px;color:#5b6b8c}
+.bottomnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:8px 1px;color:#5b6b8c}
 .bottomnav button.on{background:#e3ecff;color:var(--accent)}
 .bottomnav button.on::before{content:"";position:absolute;top:0;left:12px;right:12px;height:3px;border-radius:999px;background:var(--accent)}
-.bottomnav .ic{font-size:18px;line-height:1}
-.bottomnav .lb{font-size:11px;line-height:1;font-weight:600}
+.bottomnav .ic{font-size:25px;line-height:1}
+.bottomnav .lb{font-size:12.5px;line-height:1;font-weight:600;white-space:nowrap;letter-spacing:-.01em}
+@media(max-width:380px){.bottomnav .ic{font-size:22px}.bottomnav .lb{font-size:11.5px}}
 .bottomnav button.on .lb{font-weight:800}
 .empty{font-size:14px;color:var(--dim);margin-top:12px}
 </style>
@@ -277,7 +278,7 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 /* App Development Version: bump this number every time a new function
    is added to the app. It shows at the bottom of the Sync tab, under
    the App Development by card. */
-var APP_VERSION="v1.7";
+var APP_VERSION="v1.8";
 /* App feedback (Sync tab): Company ID + 1-6 star rating, saved to
    Ali's separate Google Sheet through this Google Form's response
    endpoint (FormData entries below; the linked Sheet adds Timestamp).
