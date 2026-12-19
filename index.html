@@ -243,6 +243,7 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 .bottomnav button.on{background:#e3ecff;color:var(--accent)}
 .bottomnav button.on::before{content:"";position:absolute;top:0;left:12px;right:12px;height:3px;border-radius:999px;background:var(--accent)}
 .bottomnav .ic{font-size:25px;line-height:1}
+.bottomnav .ic svg,.side-nav svg{display:block}
 .bottomnav .lb{font-size:12.5px;line-height:1;font-weight:600;white-space:nowrap;letter-spacing:-.01em}
 @media(max-width:359px){.bottomnav .ic{font-size:22px}.bottomnav .lb{font-size:11.5px}}
 .bottomnav button.on .lb{font-weight:800}
@@ -301,7 +302,7 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
    is invisible to Refresh and BPs keep the old data until the app
    is reopened. */
 var APP_VERSION="v2.2";
-var APP_BUILD="2026-12-19-2210";
+var APP_BUILD="2026-12-19-2221";
 /* Ali's picture: keep the path in a JS string variable, never inside
    an HTML attribute string. The GitHub deploy transform swaps asset
    path literals for embedded data; inside an attribute that produced
@@ -324,7 +325,7 @@ var WRITTEN_FEEDBACK_ENABLED=false;
 function writtenFeedbackOn(){return WRITTEN_FEEDBACK_ENABLED&&!!FB_ENTRY_TEXT&&Date.now()>=WRITTEN_FEEDBACK_FROM;}
 var fbId="",fbRating=0,fbText="",fbStatus=null,fbSending=false,fbDone=null;
 var TABS=[
- {id:"profile",label:"Profile",full:"Product Profile",icon:"▦"},
+ {id:"profile",label:"Profile",full:"Product Profile",icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2" width="11" height="20" rx="2.6"/><path d="M10.4 5h3.2"/><path d="M10.2 18.8h3.6"/></svg>'},
  {id:"ai",label:"AI",full:"AI Features",icon:"✦"},
  {id:"bench",label:"Benchmark",full:"Competitive Benchmark",icon:"⚖"},
  {id:"pitch",label:"Pitch",full:"Sales Pitch",icon:"◎"},
