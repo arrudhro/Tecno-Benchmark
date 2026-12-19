@@ -294,8 +294,14 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 "use strict";
 /* App Development Version: bump this number every time a new function
    is added to the app. It shows at the bottom of the Sync tab, under
-   the App Development by card. */
-var APP_VERSION="v2.1";
+   the App Development by card.
+   APP_BUILD: change this stamp on EVERY push, data-only pushes
+   included. The Sync Refresh check reads only the head of the page
+   and compares APP_VERSION + APP_BUILD; a push that changes neither
+   is invisible to Refresh and BPs keep the old data until the app
+   is reopened. */
+var APP_VERSION="v2.2";
+var APP_BUILD="2026-12-19-2210";
 /* Ali's picture: keep the path in a JS string variable, never inside
    an HTML attribute string. The GitHub deploy transform swaps asset
    path literals for embedded data; inside an attribute that produced
@@ -588,23 +594,39 @@ var TECHNIQUES=[
 var PHONE_IMAGES={"honor600lite5g": __A[39], "honorhonorx9d5g": __A[40], "honorx7d8128": __A[41], "honorhono600": __A[42], "honorhonor400lite5g": __A[43], "honorpad10": __A[44], "honorx6d4128": __A[45], "infinixsmart20": __A[46], "infinixgt30pro": __A[47], "infinixhot60pro8128": __A[48], "infinixhot704128": __A[49], "infinixhot706128": __A[50], "infinixhot708128": __A[51], "infinixhot70pro5g": __A[52], "infinixnote60": __A[53], "infinixnote602": __A[54], "infinixnote60pro": __A[55], "infinixnoteedge": __A[56], "infinixnoteedge2": __A[57], "oppoa66128": __A[58], "oppoa68256": __A[59], "oppoa6k6128": __A[60], "oppoa6spro": __A[61], "oppoa6x": __A[62], "oppoa6x4128": __A[63], "oppoa6c464": __A[64], "oppopadse": __A[65], "opporeno15f5g": __A[66], "realmec100464": __A[67], "realmec100x6128": __A[68], "realmec100x61282": __A[69], "realmec856128": __A[70], "realmec85pro6128": __A[71], "realmec85pro8128": __A[72], "realmenote70": __A[73], "realmenotec71": __A[74], "realmerealme145g": __A[75], "realmerealme15t": __A[76], "realmerealme155g": __A[77], "realmerealme15pro5g": __A[78], "samsunga37": __A[79], "samsunga56": __A[80], "samsunga07": __A[81], "samsunga074128": __A[82], "samsunggalaxya175g": __A[83], "tecnocamonair4g": __A[84], "tecnocamonslim5g": __A[85], "tecnocamon508128": __A[86], "tecnocamon50ultra8256": __A[87], "tecnomegapad2": __A[88], "tecnopovacurve25g": __A[89], "tecnospark50c464": __A[90], "tecnospark504128": __A[91], "tecnospark506128": __A[92], "tecnospark505g6128": __A[93], "tecnospark50pro4128": __A[94], "tecnopovaslim5g": __A[95], "tecnosparkgo3kn3": __A[96], "vivoy500": __A[97], "vivoy5006128": __A[98], "vivoy19spro": __A[99], "vivov60lite4g": __A[100], "vivov70fe": __A[101], "vivoy05": __A[102], "vivoy052": __A[103], "vivoy31d4128": __A[104], "vivoy31d6128": __A[105], "vivoy31d61282": __A[106], "vivoy11d4128": __A[107], "xiaomia7pro": __A[108], "xiaomiredminote17pro5g": __A[109], "xiaomiredminote17pro5g2": __A[110], "xiaomiredmi156128": __A[111], "xiaomiredmi15pro5g8256": __A[112], "xiaomiredmi15c4128": __A[113], "xiaomiredmi174128": __A[114], "xiaomiredmia7": __A[115], "xiaomiredminote156128": __A[116], "xiaomiredminote1561282": __A[117], "xiaomiredminote158256": __A[118], "xiaomiredminote17": __A[119], "xiaomiredminote172": __A[120], "xiaomiredmipad2": __A[121], "xiaomiredminote155g": __A[122], "y21d": __A[123], "vivoy32": __A[124], "vivov60lite5g": __A[125], "tecnopop20c": __A[126], "honorchoicet10": __A[127]};
 var state={tab:"profile",modelIdx:0,compIdx:2,search:"",openAi:null,openTech:1};
 /* Refresh: spin from the click until the check truly finishes.
-   The check is a light fetch of this page (cache-busted) comparing
-   APP_VERSION and the full app script/data, NOT a blind reload: on the live GitHub build a
-   reload revalidates ~8.5MB of embedded-image script chunks, which
-   took over 12s on mobile data even at 121 Mbps, so the old timers
-   falsely blamed the connection and declared the refresh failed while the
-   user's net was fine (19 Dec). Now: same version = done in about a
-   second with no reload; new version = one reload (history flag
-   lands the fresh page on Sync, spin ends there); fetch impossible
-   (offline/file/shell) = reload fallback. No timer ever blames the
-   connection; the only watchdog is 60s on the reload path so the
-   icon can never spin forever. A stale flag is ignored. */
-var refreshPhase="idle",refreshStartedAt=Date.now();
-var refreshWatchdog=null;
+   Root cause of the 19 Dec hang (spin 1-1.5 min, then "Refresh
+   হয়নি"): the check downloaded the WHOLE page and compared the
+   full app script, and any difference (or a slow check timing out)
+   fell into location.reload(), which revalidates the ~8.5MB of
+   embedded-image script chunks on the live GitHub build. On mobile
+   data that ran past the 60s watchdog, so Refresh declared failure
+   while the load was still legitimately running.
+   Now: (1) the check is head-only - a Range/streamed fetch stopped
+   as soon as APP_VERSION + APP_BUILD are read (~first 60KB), never
+   the whole page; (2) same stamp = done in about a second, no
+   reload; (3) new stamp = ONE normal navigation to a cache-busted
+   URL, NOT location.reload(), so the image chunks are reused from
+   cache instead of revalidated; (4) a failed check shows the retry
+   message at once instead of blind-reloading into another long
+   download. The ?tecnoRefresh flag lands the fresh page on Sync
+   and ends the spin there; a stale flag is ignored. */
+var refreshPhase="idle",refreshStartedAt=Date.now(),refreshNote="";
+var refreshWatchdog=null,refreshSlowTimer=null;
 try{
   var refreshFlag=history.state&&history.state.tecnoRefresh;
-  if(refreshFlag&&Date.now()-refreshFlag<120000){refreshPhase="refreshing";state.tab="sync";}
-  else if(refreshFlag){try{history.replaceState(null,"");}catch(e2){}}
+  var refreshParam=null;
+  try{refreshParam=new URLSearchParams(location.search).get("tecnoRefresh");}catch(e3){}
+  if(!refreshFlag&&refreshParam)refreshFlag=Number(refreshParam)||null;
+  if(refreshFlag&&Date.now()-refreshFlag<300000){refreshPhase="refreshing";state.tab="sync";}
+  if(refreshParam){
+    try{
+      var cleanUrl=new URL(location.href);
+      cleanUrl.searchParams.delete("tecnoRefresh");
+      history.replaceState(refreshPhase==="refreshing"?{tecnoRefresh:refreshFlag}:null,"",cleanUrl.toString());
+    }catch(e4){}
+  }else if(refreshFlag&&refreshPhase!=="refreshing"){
+    try{history.replaceState(null,"");}catch(e2){}
+  }
 }catch(e){}
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -1230,7 +1252,7 @@ function syncTab(){
   return '<section class="sync-hero" aria-label="Sync update"><h2>Competitive Benchmark Sync</h2>'
     +'<p>সব model, price, spec, KSP/DSP আর Available/Stock Out status এই app-এই আছে। নতুন price বা model এলে একই link-এ updated version পাবেন, page refresh করলেই নতুন data দেখতে পাবেন।</p>'
     +refreshButtonHtml()
-    +(refreshPhase==="failed"?'<p class="refresh-note" role="status">Refresh শেষ হয়নি। একটু পরে আবার Refresh চাপুন।</p>':"")
+    +(refreshPhase==="failed"?'<p class="refresh-note" role="status">'+esc(refreshNote||"Refresh শেষ হয়নি। একটু পরে আবার Refresh চাপুন।")+'</p>':"")
     +'<dl class="sync-grid">'
     +'<div><dt>Last Updated</dt><dd>'+esc(DATA.updated)+'</dd></div>'
     +'<div><dt>Data Source</dt><dd>'+esc(DATA.source)+'</dd></div>'
@@ -1264,8 +1286,12 @@ document.addEventListener("click",function(e){
   if(!el)return;
   if(el.id==="refreshBtn"){
     if(refreshPhase==="refreshing")return;
-    if(navigator.onLine===false){refreshPhase="failed";render();return;}
-    refreshPhase="refreshing";render();
+    if(navigator.onLine===false){
+      refreshPhase="failed";
+      refreshNote="Internet connection নেই। Net চালু করে আবার Refresh চাপুন।";
+      render();return;
+    }
+    refreshPhase="refreshing";refreshNote="";render();
     var startedAt=Date.now();
     var finishDone=function(){
       var wait=Math.max(0,900-(Date.now()-startedAt));
@@ -1276,55 +1302,93 @@ document.addEventListener("click",function(e){
         setTimeout(function(){if(refreshPhase==="done"){refreshPhase="idle";if(state.tab==="sync")render();}},2600);
       },wait);
     };
-    var reloadFresh=function(){
-      try{history.replaceState({tecnoRefresh:Date.now()},"");}catch(err){}
+    var finishFailed=function(note){
+      if(refreshPhase!=="refreshing")return;
+      refreshPhase="failed";refreshNote=note;
+      if(state.tab==="sync")render();
+    };
+    /* New version confirmed: navigate normally to a cache-busted URL.
+       Never location.reload() here - a reload revalidates the ~8.5MB
+       image chunks and was the 1-1.5 min hang. A normal navigation
+       reuses those chunks from cache; only the HTML is fresh. */
+    var loadFresh=function(){
+      var ts=Date.now();
+      try{history.replaceState({tecnoRefresh:ts},"");}catch(err){}
       var lab=document.querySelector("#refreshBtn .refresh-label");
       if(lab)lab.textContent="নতুন version load হচ্ছে…";
-      clearTimeout(refreshWatchdog);
-      refreshWatchdog=setTimeout(function(){
+      clearTimeout(refreshSlowTimer);clearTimeout(refreshWatchdog);
+      refreshSlowTimer=setTimeout(function(){
         if(refreshPhase!=="refreshing")return;
-        refreshPhase="failed";
-        if(state.tab==="sync")render();
-      },60000);
-      setTimeout(function(){location.reload();},350);
+        var l2=document.querySelector("#refreshBtn .refresh-label");
+        if(l2)l2.textContent="Load হতে একটু সময় লাগছে, অপেক্ষা করুন…";
+      },20000);
+      refreshWatchdog=setTimeout(function(){
+        finishFailed("নতুন version load শেষ হয়নি। Net check করে আবার Refresh চাপুন।");
+      },90000);
+      setTimeout(function(){
+        try{
+          var u=new URL(location.href);
+          u.searchParams.set("tecnoRefresh",String(ts));
+          location.href=u.toString();
+        }catch(err2){location.reload();}
+      },350);
     };
-    if(!window.fetch||location.protocol==="file:"){reloadFresh();return;}
+    if(!window.fetch||location.protocol==="file:"){loadFresh();return;}
+    /* Head-only check: Range + streamed read, stopped the moment
+       APP_VERSION and APP_BUILD are seen. The old check downloaded
+       the entire page before deciding anything. */
     var ctrl=null,abortTimer=null;
     try{
       ctrl=new AbortController();
-      abortTimer=setTimeout(function(){ctrl.abort();},20000);
+      abortTimer=setTimeout(function(){ctrl.abort();},12000);
     }catch(e){}
-    fetch(location.pathname+"?refreshCheck="+Date.now(),{
+    var checkUrl;
+    try{
+      var cu=new URL(location.href);
+      cu.searchParams.set("refreshCheck",String(Date.now()));
+      cu.searchParams.delete("tecnoRefresh");
+      checkUrl=cu.toString();
+    }catch(e5){checkUrl=location.pathname+"?refreshCheck="+Date.now();}
+    fetch(checkUrl,{
       cache:"no-store",
+      headers:{"Range":"bytes=0-131071"},
       signal:ctrl?ctrl.signal:undefined
     }).then(function(r){
-      if(!r.ok)throw new Error("http "+r.status);
-      return r.text();
-    }).then(function(html){
+      if(!r.ok&&r.status!==206)throw new Error("http "+r.status);
+      if(!r.body||!r.body.getReader)return r.text();
+      var reader=r.body.getReader(),decoder=new TextDecoder(),buf="";
+      var pump=function(){
+        return reader.read().then(function(res){
+          if(res.done)return buf;
+          buf+=decoder.decode(res.value,{stream:true});
+          var hasVer=/APP_VERSION="[^"]+"/.test(buf);
+          var hasBuild=/APP_BUILD="[^"]+"/.test(buf);
+          if((hasVer&&hasBuild)||buf.length>262144){
+            try{reader.cancel();}catch(e6){}
+            return buf;
+          }
+          return pump();
+        });
+      };
+      return pump();
+    }).then(function(head){
       clearTimeout(abortTimer);
-      var m=html.match(/APP_VERSION="([^"]+)"/);
-      if(!m){reloadFresh();return;}
-      if(m[1]!==APP_VERSION){reloadFresh();return;}
-      /* Same version is not enough: a price/spec data push may not
-         bump APP_VERSION. Compare the fetched app script (data +
-         code) with the script this page is running; only identical
-         means truly up to date. Any difference reloads once, and
-         the fresh page then matches on the next check. */
-      var a=html.indexOf('<script>\n"use strict";');
-      var b=html.lastIndexOf('<\/script>');
-      var cur="";
-      var scripts=document.getElementsByTagName("script");
-      for(var i=scripts.length-1;i>=0;i--){
-        if(scripts[i].textContent.indexOf("APP_VERSION=")>-1){cur=scripts[i].textContent;break;}
+      var mv=head.match(/APP_VERSION="([^"]+)"/);
+      var mb=head.match(/APP_BUILD="([^"]+)"/);
+      if(!mv){
+        finishFailed("Version check করা যায়নি। একটু পরে আবার Refresh চাপুন।");
+        return;
       }
-      if(a>-1&&b>a&&cur&&html.slice(a+8,b).trim()!==cur.trim()){reloadFresh();return;}
+      if(mv[1]!==APP_VERSION||(mb&&mb[1]!==APP_BUILD)){loadFresh();return;}
       finishDone();
     }).catch(function(){
       clearTimeout(abortTimer);
-      if(navigator.onLine===false){
-        refreshPhase="failed";
-        if(state.tab==="sync")render();
-      }else reloadFresh();
+      /* A failed check must not blind-reload into another long
+         download; tell the user at once and let them retry. */
+      if(navigator.onLine===false)
+        finishFailed("Internet connection নেই। Net চালু করে আবার Refresh চাপুন।");
+      else
+        finishFailed("Refresh check শেষ হয়নি। Net check করে আবার Refresh চাপুন।");
     });
     return;
   }
