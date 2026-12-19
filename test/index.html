@@ -329,8 +329,8 @@ body.v50-locked{overflow:hidden}
    and compares APP_VERSION + APP_BUILD; a push that changes neither
    is invisible to Refresh and BPs keep the old data until the app
    is reopened. */
-var APP_VERSION="v2.3";
-var APP_BUILD="2026-12-20-0014";
+var APP_VERSION="v2.4";
+var APP_BUILD="2026-12-20-0025";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
    date-wise, "TECNO Benchmark BD <date>". Whenever any product is
    added or deleted, or any spec or price changes, set DATA_DATE to
@@ -345,21 +345,27 @@ var DATA_DATE="19 December 2026";
    src=__A[120] (unquoted, 404, broken picture on 19 Dec). As a
    variable it swaps cleanly, exactly like PHONE_IMAGES. */
 var ALI_PIC=__A[2];
-/* App feedback (Sync tab): Company ID + 1-6 star rating, saved to
-   Ali's separate Google Sheet through this Google Form's response
-   endpoint (FormData entries below; the linked Sheet adds Timestamp).
-   Written feedback box (BP writes what would make the app better) is
-   BACK WORK ONLY for now: fully wired to the Form entry below, but
-   hidden. Earliest activation is 2027-01-19 (Asia/Dhaka), and only
-   after Ali confirms: ask him first, then set
-   WRITTEN_FEEDBACK_ENABLED=true. Until then only Company ID + star
-   feedback shows and submits. */
+/* V50 feedback (Ali, 20 Dec 2026, test copy only): no ID input.
+   The logged-in account ID is sent automatically, so the feedback
+   sheet shows which account gave the 1-6 star rating + suggestions.
+   One feedback per account ID: enforced on this device via
+   localStorage, and across devices for IDs already in the sheet via
+   FB_SUBMITTED_HASHES (login-hash format, refreshed by
+   sync_feedback_ids.py + push). Static page has no server, so a
+   brand-new submission from a second device before the next sync
+   cannot be blocked in real time. */
 var FEEDBACK_ENDPOINT="https://docs.google.com/forms/d/e/1FAIpQLScgLJwXM5-ZvvRn8jz8GhYIdPbI_q0TK9Ivnc56rAyohbuGqw/formResponse";
 var FB_ENTRY_ID="entry.1549373790",FB_ENTRY_STARS="entry.1647054775",FB_ENTRY_TEXT="entry.419576643";
-var WRITTEN_FEEDBACK_FROM=new Date("2027-01-19T00:00:00+06:00").getTime();
-var WRITTEN_FEEDBACK_ENABLED=false;
-function writtenFeedbackOn(){return WRITTEN_FEEDBACK_ENABLED&&!!FB_ENTRY_TEXT&&Date.now()>=WRITTEN_FEEDBACK_FROM;}
-var fbId="",fbRating=0,fbText="",fbStatus=null,fbSending=false,fbDone=null;
+var FB_SUBMITTED_HASHES=["c85c1337d95f8012057ccf179c5ebf7d"];
+function fbAccountId(){try{return localStorage.getItem("v50_login_id")||"";}catch(e){return "";}}
+function fbAccountHash(){try{return localStorage.getItem("v50_login_hash")||"";}catch(e){return "";}}
+function fbDoneRecord(){
+  var h=fbAccountHash();if(!h)return null;
+  try{var r=localStorage.getItem("v50_feedback_done_"+h);if(r)return JSON.parse(r);}catch(e){}
+  if(FB_SUBMITTED_HASHES.indexOf(h)>-1)return {id:fbAccountId(),rating:0,text:"",already:true};
+  return null;
+}
+var fbRating=0,fbText="",fbStatus=null,fbSending=false,fbDone=null;
 var TABS=[
  {id:"profile",label:"Profile",full:"Product Profile",icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2" width="11" height="20" rx="2.6"/><path d="M10.4 5h3.2"/><path d="M10.2 18.8h3.6"/></svg>'},
  {id:"ai",label:"AI",full:"AI Features",icon:"✦"},
@@ -1258,33 +1264,32 @@ function refreshButtonHtml(){
   return '<button type="button" class="refresh" id="refreshBtn"><span class="refresh-icon" aria-hidden="true">⟳</span><span class="refresh-label">Refresh / নতুন Data Check করুন</span></button>';
 }
 function feedbackHtml(){
-  if(fbDone){
+  var done=fbDone||fbDoneRecord();
+  if(done){
     var shown="";
-    for(var j=1;j<=6;j++)shown+='<span class="'+(j<=fbDone.rating?"on":"")+'" aria-hidden="true">\u2605</span>';
+    for(var j=1;j<=6;j++)shown+='<span class="'+(j<=done.rating?"on":"")+'" aria-hidden="true">\u2605</span>';
     return '<section class="feedback fb-thanks" aria-label="App feedback submitted">'
       +'<p class="fb-check" aria-hidden="true">\u2713</p>'
       +'<h3>ধন্যবাদ!</h3>'
-      +'<p class="fb-sub">আপনার feedback submit হয়ে গেছে।</p>'
-      +'<div class="fb-stars fb-stars-static" aria-label="Rating '+fbDone.rating+' out of 6 stars">'+shown+'</div>'
-      +'<p class="fb-rate-txt">Company ID: '+esc(fbDone.id)+' \u00B7 '+fbDone.rating+' / 6 \u2B50</p>'
-      +(fbDone.text?'<p class="fb-written">'+esc(fbDone.text)+'</p>':"")
-      +'<button type="button" class="fb-submit fb-again" id="fbAgain">আরেকটা Feedback দিন</button></section>';
+      +'<p class="fb-sub">আপনার feedback submit হয়ে গেছে। একটা Account ID থেকে একবারই feedback দেওয়া যাবে।</p>'
+      +(done.rating?'<div class="fb-stars fb-stars-static" aria-label="Rating '+done.rating+' out of 6 stars">'+shown+'</div>'
+      +'<p class="fb-rate-txt">Account ID: '+esc(done.id||fbAccountId())+' \u00B7 '+done.rating+' / 6 \u2B50</p>'
+      :'<p class="fb-rate-txt">Account ID: '+esc(done.id||fbAccountId())+'</p>')
+      +(done.text?'<p class="fb-written">'+esc(done.text)+'</p>':"")
+      +'</section>';
   }
   var stars="";
   for(var i=1;i<=6;i++)
     stars+='<button type="button" data-star="'+i+'" role="radio" aria-checked="'+(fbRating===i)+'" aria-label="'+i+' star" class="'+(i<=fbRating?"on":"")+'">\u2605</button>';
   var h='<section class="feedback" aria-label="App feedback"><h3>App Feedback \u2B50</h3>'
-    +'<p class="fb-sub">App-টা ব্যবহার করে কেমন লাগল, আপনার মতামত দিন।</p>'
-    +'<label for="fbId">Your Company ID :</label>'
-    +'<input id="fbId" type="text" inputmode="numeric" autocomplete="off" placeholder="Company ID লিখুন" value="'+esc(fbId)+'">'
+    +'<p class="fb-sub">App-টা ব্যবহার করে কেমন লাগল, আপনার মতামত দিন। একটা Account ID থেকে একবারই feedback দেওয়া যাবে।</p>'
+    +'<p class="fb-hint">Account ID: <strong>'+esc(fbAccountId())+'</strong></p>'
     +'<label id="fbRateLabel">Rating দিন (1 \u2013 6 \u2B50)</label>'
     +'<div class="fb-stars" role="radiogroup" aria-labelledby="fbRateLabel">'+stars+'</div>'
     +'<p class="fb-rate-txt" id="fbRateTxt" aria-live="polite">'+(fbRating?fbRating+" / 6 \u2B50":"")+'</p>'
-    +(writtenFeedbackOn()
-      ?'<label for="fbText">কী হলে app-টা আরও ভালো হবে?</label>'
-      +'<textarea id="fbText" rows="4" maxlength="1000" placeholder="App development নিয়ে আপনার মতামত লিখুন। কোন function থাকলে, বা কী change হলে আপনার কাজ সহজ হবে?">'+esc(fbText)+'</textarea>'
-      +'<p class="fb-hint">লিখে জানান, আপনার মতামত অনুযায়ী app development হবে।<span class="fb-count" id="fbCount">'+fbText.length+' / 1000</span></p>'
-      :"")
+    +'<label for="fbText">Suggestions</label>'
+    +'<textarea id="fbText" rows="4" maxlength="1000" placeholder="কী হলে app-টা আরও ভালো হবে? আপনার suggestions লিখুন।">'+esc(fbText)+'</textarea>'
+    +'<p class="fb-hint">লিখে জানান, আপনার মতামত অনুযায়ী app development হবে।<span class="fb-count" id="fbCount">'+fbText.length+' / 1000</span></p>'
     +'<button type="button" class="fb-submit" id="fbSubmit"'+(fbSending?' disabled aria-busy="true"':"")+'>'+(fbSending?"Submitting\u2026 / পাঠানো হচ্ছে\u2026":"Submit Feedback")+'</button>';
   if(fbStatus)h+='<p class="fb-status '+fbStatus.kind+'" role="status">'+esc(fbStatus.text)+'</p>';
   return h+'</section>';
@@ -1324,7 +1329,7 @@ function render(){
   document.getElementById("app").innerHTML=h;
 }
 document.addEventListener("click",function(e){
-  var el=e.target.closest?e.target.closest("[data-tab],[data-model],[data-comp],[data-ai],[data-tech],[data-star],#refreshBtn,#fbSubmit,#fbAgain"):null;
+  var el=e.target.closest?e.target.closest("[data-tab],[data-model],[data-comp],[data-ai],[data-tech],[data-star],#refreshBtn,#fbSubmit"):null;
   if(!el)return;
   if(el.id==="refreshBtn"){
     if(refreshPhase==="refreshing")return;
@@ -1446,29 +1451,23 @@ document.addEventListener("click",function(e){
     var st=document.querySelector(".fb-status");if(st)st.remove();
     return;
   }
-  if(el.id==="fbAgain"){fbDone=null;fbId="";fbRating=0;fbText="";fbStatus=null;render();return;}
   if(el.id==="fbSubmit"){
     if(fbSending)return;
-    var inp=document.getElementById("fbId");
-    fbId=inp?inp.value.trim():"";
+    if(fbDoneRecord()){fbStatus=null;render();return;}
     var txt=document.getElementById("fbText");
     fbText=txt?txt.value.trim():"";
-    if(!fbId){fbStatus={kind:"err",text:"আগে আপনার Company ID লিখুন।"};render();var f=document.getElementById("fbId");if(f)f.focus();return;}
+    var accountId=fbAccountId();
+    if(!accountId){fbStatus={kind:"err",text:"আগে login করুন, তারপর feedback দিন।"};render();return;}
     if(!fbRating){fbStatus={kind:"err",text:"1 \u2013 6-এর মধ্যে star select করুন।"};render();return;}
-    if(!FEEDBACK_ENDPOINT){
-      fbStatus={kind:"err",text:"Feedback system এখনো setup হয়নি। একটু পরে আবার try করুন।"};
-      render();return;
-    }
     fbSending=true;fbStatus=null;render();
-    var sentId=fbId,sentStars=fbRating,sentText=writtenFeedbackOn()?fbText:"";
+    var sentId=accountId,sentStars=fbRating,sentText=fbText;
     var fd=new FormData();
     fd.append(FB_ENTRY_ID,sentId);
     fd.append(FB_ENTRY_STARS,String(sentStars));
-    if(writtenFeedbackOn())fd.append(FB_ENTRY_TEXT,sentText);
+    fd.append(FB_ENTRY_TEXT,sentText);
     /* Google Form response endpoint; no-cors because the response is
        opaque cross-origin. One row lands in Ali's feedback Google
-       Sheet: Timestamp | Company ID | Stars | Written feedback
-       (written text only once that box is enabled, see above). */
+       Sheet: Timestamp | Account ID | Stars | Suggestions. */
     fetch(FEEDBACK_ENDPOINT,{
       method:"POST",
       mode:"no-cors",
@@ -1476,6 +1475,7 @@ document.addEventListener("click",function(e){
     }).then(function(){
       fbSending=false;
       fbDone={id:sentId,rating:sentStars,text:sentText};
+      try{localStorage.setItem("v50_feedback_done_"+fbAccountHash(),JSON.stringify(fbDone));}catch(e){}
       fbStatus=null;render();
     }).catch(function(){
       fbSending=false;
@@ -1498,7 +1498,6 @@ document.getElementById("search").addEventListener("input",function(e){
 });
 document.addEventListener("input",function(e){
   if(!e.target)return;
-  if(e.target.id==="fbId")fbId=e.target.value;
   if(e.target.id==="fbText"){fbText=e.target.value;var c=document.getElementById("fbCount");if(c)c.textContent=fbText.length+" / 1000";}
 });
 render();
@@ -1552,8 +1551,8 @@ var overlay=document.getElementById("v50-login"),logout=document.getElementById(
 function unlock(){overlay.style.display="none";logout.style.display="block";document.body.classList.remove("v50-locked");}
 function lock(){overlay.style.display="flex";logout.style.display="none";document.body.classList.add("v50-locked");}
 lock();
-try{var saved=localStorage.getItem("v50_login_hash");if(saved&&inList(saved))unlock();}catch(e){}
-logout.addEventListener("click",function(){try{localStorage.removeItem("v50_login_hash");}catch(e){}lock();});
+try{var saved=localStorage.getItem("v50_login_hash"),savedId=localStorage.getItem("v50_login_id");if(saved&&savedId&&inList(saved))unlock();}catch(e){}
+logout.addEventListener("click",function(){try{localStorage.removeItem("v50_login_hash");localStorage.removeItem("v50_login_id");}catch(e){}lock();});
 document.getElementById("v50-login-form").addEventListener("submit",async function(ev){
  ev.preventDefault();
  var id=document.getElementById("v50-uid").value.trim(),pw=document.getElementById("v50-pw").value.trim();
@@ -1563,7 +1562,7 @@ document.getElementById("v50-login-form").addEventListener("submit",async functi
   if(id!==pw)throw new Error("mismatch");
   var h=await hashId(id);
   if(!inList(h))throw new Error("notfound");
-  try{localStorage.setItem("v50_login_hash",h);}catch(e){}
+  try{localStorage.setItem("v50_login_hash",h);localStorage.setItem("v50_login_id",id);}catch(e){}
   unlock();
  }catch(e){
   err.textContent="ID বা Password ঠিক নেই। আবার check করে দিন।";err.style.display="block";
