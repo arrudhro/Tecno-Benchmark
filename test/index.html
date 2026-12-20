@@ -251,6 +251,56 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 @media(max-width:359px){.bottomnav .ic{font-size:22px}.bottomnav .lb{font-size:11.5px}}
 .bottomnav button.on .lb{font-weight:800}
 .empty{font-size:14px;color:var(--dim);margin-top:12px}
+
+/* Premium Home Dashboard (V50 v2.6 test only) */
+.home-btn{flex:0 0 auto;min-height:40px;padding:8px 13px;border-radius:999px;background:linear-gradient(135deg,#1740d4,#022ec0);color:#fff;font-size:13px;font-weight:800;box-shadow:0 6px 16px rgba(23,64,212,.28)}
+.home-btn:focus-visible,.home-short:focus-visible,.home-model-main:focus-visible,.home-model-actions button:focus-visible,.home-search button:focus-visible,.home-chip:focus-visible,.home-focus button:focus-visible{outline:3px solid rgba(255,209,102,.9);outline-offset:2px}
+.home-dash{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:12px;min-width:0;max-width:100%}.home-dash>*,.home-kpis>*,.home-shorts>*,.home-models>*{min-width:0}
+.home-hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 18px 18px;color:#fff;background:radial-gradient(circle at 88% 8%,rgba(255,209,102,.42),transparent 34%),linear-gradient(135deg,#1740d4 0%,#0535ce 55%,#022ec0 100%);box-shadow:0 16px 34px rgba(2,46,192,.28)}
+.home-hero:after{content:"";position:absolute;right:-52px;bottom:-72px;width:190px;height:190px;border:26px solid rgba(255,255,255,.10);border-radius:50%}
+.home-eyebrow{margin:0 0 7px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ffd166}
+.home-hero h2{position:relative;z-index:1;margin:0;font-size:27px;line-height:1.12;letter-spacing:-.02em}
+.home-hero .home-lead{position:relative;z-index:1;margin:9px 0 0;max-width:560px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.90)}
+.home-pills{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.home-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.13);font-size:11.5px;font-weight:700}
+.home-pill b{color:#ffd166}
+.home-search{position:relative;z-index:1;display:flex;gap:8px;margin-top:16px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(0,31,144,.22)}
+.home-search input{flex:1;min-width:0;border:0;outline:0;padding:8px 10px;font-size:14px;color:var(--text);background:transparent}
+.home-search button{flex:0 0 auto;min-height:42px;padding:9px 16px;border-radius:12px;background:linear-gradient(135deg,#1740d4,#022ec0);color:#fff;font-weight:800}
+.home-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.home-chip{min-height:34px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.30);color:#fff;font-size:12px;font-weight:700}
+.home-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.home-kpi{padding:14px 8px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,#fff,#eef4ff);text-align:center;box-shadow:0 6px 18px rgba(18,39,94,.07)}
+.home-kpi .v{margin:0;font-size:25px;line-height:1;font-weight:900;color:var(--accent)}
+.home-kpi .l{margin:6px 0 0;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.home-section{padding:16px;border:1px solid var(--border);border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(18,39,94,.07)}
+.home-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.home-section h3{margin:0;font-size:17px;line-height:1.25;color:var(--deep)}
+.home-section-head p{margin:3px 0 0;font-size:12px;color:var(--dim)}
+.home-section-head .gold{flex:0 0 auto;width:34px;height:5px;border-radius:999px;background:#ffd166}
+.home-shorts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.home-short{display:flex;align-items:center;gap:11px;min-height:74px;padding:12px;border:1px solid #dbe7ff;border-radius:17px;background:linear-gradient(180deg,#fbfdff,#f1f6ff);text-align:left}
+.home-short .ic{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#1740d4,#022ec0);color:#fff;font-size:20px}
+.home-short .ic svg{width:23px;height:23px}
+.home-short b{display:block;font-size:14px;line-height:1.2;color:var(--text)}
+.home-short small{display:block;margin-top:3px;font-size:11px;line-height:1.35;color:var(--dim)}
+.home-models{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.home-model{overflow:hidden;border:1px solid #dbe7ff;border-radius:19px;background:linear-gradient(180deg,#f8fbff,#fff)}
+.home-model-main{display:block;width:100%;padding:12px 10px 8px;text-align:center}
+.home-phone-img{display:block;width:100%;height:118px;object-fit:contain}
+.home-model-main b{display:block;margin-top:7px;font-size:13.5px;line-height:1.25;color:var(--text)}
+.home-model-main .price{display:block;margin-top:3px;font-size:14px;font-weight:900;color:var(--accent)}
+.home-model-main .status{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:999px;background:#e8f8ef;color:#087443;font-size:10.5px;font-weight:800}
+.home-model-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 9px 10px}
+.home-model-actions button{min-height:38px;border-radius:11px;background:#eaf1ff;color:var(--deep);font-size:12px;font-weight:800}
+.home-focus{position:relative;overflow:hidden;border-radius:22px;padding:18px;color:#fff;background:linear-gradient(135deg,#001f90,#1740d4 62%,#0535ce);box-shadow:0 14px 30px rgba(0,31,144,.24)}
+.home-focus:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#ffd166}
+.home-focus .tag{margin:0;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#ffd166}
+.home-focus h3{margin:8px 0 0;font-size:19px;line-height:1.3}
+.home-focus p{margin:9px 0 0;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.90)}
+.home-focus button{margin-top:14px;min-height:44px;padding:10px 16px;border-radius:13px;background:#ffd166;color:#3a2b00;font-weight:900}
+@media(min-width:640px){.home-shorts{grid-template-columns:repeat(3,1fr)}.home-models{grid-template-columns:repeat(4,1fr)}.home-hero{padding:28px}.home-hero h2{font-size:34px}}
+@media(max-width:359px){.home-btn{padding:8px 10px;font-size:12px}.home-hero h2{font-size:24px}.home-short{gap:8px;padding:10px}.home-short .ic{flex-basis:36px;width:36px;height:36px}.home-kpi .v{font-size:22px}}
 </style>
 <style id="v50-login-css">
 /* V50 login Design 4 Wave (Ali, 20 Dec 2026): blue wave phone FRONT screen only as full-bleed background, frosted blurry glass card (transparent, backdrop blur), gold Login. No same-ID/password text. */
@@ -298,6 +348,7 @@ body.v50-locked .wrap,body.v50-locked .bottomnav{display:none!important}
         <h1 id="tabtitle">Product Profile</h1>
         <p class="sub">TECNO Benchmark V50 · Trainer + TBP</p>
       </div>
+      <button type="button" class="home-btn" data-tab="home" aria-label="Go to Home Dashboard">⌂ Home</button>
     </header>
     <div class="search">
       <label class="sr" for="search">Search model, AI feature or technique</label>
@@ -333,8 +384,8 @@ body.v50-locked .wrap,body.v50-locked .bottomnav{display:none!important}
    and compares APP_VERSION + APP_BUILD; a push that changes neither
    is invisible to Refresh and BPs keep the old data until the app
    is reopened. */
-var APP_VERSION="v2.5";
-var APP_BUILD="2026-12-20-0040";
+var APP_VERSION="v2.6";
+var APP_BUILD="2026-12-20-2018";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
    date-wise, "TECNO Benchmark BD <date>". Whenever any product is
    added or deleted, or any spec or price changes, set DATA_DATE to
@@ -371,6 +422,7 @@ function fbDoneRecord(){
 }
 var fbRating=0,fbText="",fbStatus=null,fbSending=false,fbDone=null;
 var TABS=[
+ {id:"home",label:"Home",full:"Home Dashboard",icon:"⌂"},
  {id:"profile",label:"Profile",full:"Product Profile",icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2" width="11" height="20" rx="2.6"/><path d="M10.4 5h3.2"/><path d="M10.2 18.8h3.6"/></svg>'},
  {id:"ai",label:"AI",full:"AI Features",icon:"✦"},
  {id:"bench",label:"Benchmark",full:"Competitive Benchmark",icon:"⚖"},
@@ -644,7 +696,7 @@ var TECHNIQUES=[
   ], endScreen: "End Screen: TECNO | Don't Just Tell. Let Them Experience It." },
 ];
 var PHONE_IMAGES={"honor600lite5g": __A[39], "honorhonorx9d5g": __A[40], "honorx7d8128": __A[41], "honorhono600": __A[42], "honorhonor400lite5g": __A[43], "honorpad10": __A[44], "honorx6d4128": __A[45], "infinixsmart20": __A[46], "infinixgt30pro": __A[47], "infinixhot60pro8128": __A[48], "infinixhot704128": __A[49], "infinixhot706128": __A[50], "infinixhot708128": __A[51], "infinixhot70pro5g": __A[52], "infinixnote60": __A[53], "infinixnote602": __A[54], "infinixnote60pro": __A[55], "infinixnoteedge": __A[56], "infinixnoteedge2": __A[57], "oppoa66128": __A[58], "oppoa68256": __A[59], "oppoa6k6128": __A[60], "oppoa6spro": __A[61], "oppoa6x": __A[62], "oppoa6x4128": __A[63], "oppoa6c464": __A[64], "oppopadse": __A[65], "opporeno15f5g": __A[66], "realmec100464": __A[67], "realmec100x6128": __A[68], "realmec100x61282": __A[69], "realmec856128": __A[70], "realmec85pro6128": __A[71], "realmec85pro8128": __A[72], "realmenote70": __A[73], "realmenotec71": __A[74], "realmerealme145g": __A[75], "realmerealme15t": __A[76], "realmerealme155g": __A[77], "realmerealme15pro5g": __A[78], "samsunga37": __A[79], "samsunga56": __A[80], "samsunga07": __A[81], "samsunga074128": __A[82], "samsunggalaxya175g": __A[83], "tecnocamonair4g": __A[84], "tecnocamonslim5g": __A[85], "tecnocamon508128": __A[86], "tecnocamon50ultra8256": __A[87], "tecnomegapad2": __A[88], "tecnopovacurve25g": __A[89], "tecnospark50c464": __A[90], "tecnospark504128": __A[91], "tecnospark506128": __A[92], "tecnospark505g6128": __A[93], "tecnospark50pro4128": __A[94], "tecnopovaslim5g": __A[95], "tecnosparkgo3kn3": __A[96], "vivoy500": __A[97], "vivoy5006128": __A[98], "vivoy19spro": __A[99], "vivov60lite4g": __A[100], "vivov70fe": __A[101], "vivoy05": __A[102], "vivoy052": __A[103], "vivoy31d4128": __A[104], "vivoy31d6128": __A[105], "vivoy31d61282": __A[106], "vivoy11d4128": __A[107], "xiaomia7pro": __A[108], "xiaomiredminote17pro5g": __A[109], "xiaomiredminote17pro5g2": __A[110], "xiaomiredmi156128": __A[111], "xiaomiredmi15pro5g8256": __A[112], "xiaomiredmi15c4128": __A[113], "xiaomiredmi174128": __A[114], "xiaomiredmia7": __A[115], "xiaomiredminote156128": __A[116], "xiaomiredminote1561282": __A[117], "xiaomiredminote158256": __A[118], "xiaomiredminote17": __A[119], "xiaomiredminote172": __A[120], "xiaomiredmipad2": __A[121], "xiaomiredminote155g": __A[122], "y21d": __A[123], "vivoy32": __A[124], "vivov60lite5g": __A[125], "tecnopop20c": __A[126], "honorchoicet10": __A[127]};
-var state={tab:"profile",modelIdx:0,compIdx:2,search:"",openAi:null,openTech:1};
+var state={tab:"home",modelIdx:0,compIdx:2,search:"",openAi:null,openTech:1};
 /* Refresh: spin from the click until the check truly finishes.
    Root cause of the 19 Dec hang (spin 1-1.5 min, then "Refresh
    হয়নি"): the check downloaded the WHOLE page and compared the
@@ -1002,7 +1054,7 @@ function renderNav(){
   document.getElementById("sidenav").innerHTML=TABS.map(function(t){
     return '<button type="button" data-tab="'+t.id+'" class="'+(state.tab===t.id?"on":"")+'" aria-pressed="'+(state.tab===t.id)+'"><span aria-hidden="true">'+t.icon+'</span>'+t.full+'</button>';
   }).join("");
-  document.getElementById("bottomnav").innerHTML=TABS.map(function(t){
+  document.getElementById("bottomnav").innerHTML=TABS.filter(function(t){return t.id!=="home";}).map(function(t){
     return '<button type="button" data-tab="'+t.id+'" class="'+(state.tab===t.id?"on":"")+'" aria-pressed="'+(state.tab===t.id)+'" aria-label="'+t.full+'"><span class="ic" aria-hidden="true">'+t.icon+'</span><span class="lb">'+t.label+'</span></button>';
   }).join("");
   var cur=TABS.filter(function(t){return t.id===state.tab;})[0];
@@ -1319,12 +1371,65 @@ function syncTab(){
     +'<p class="org">TECNO Bangladesh</p></section>'
     +'<p class="app-ver">App Development Ver · '+esc(APP_VERSION)+'</p>';
 }
+function homeTab(){
+  var s=stats();
+  var shortcuts=[
+    {id:"profile",icon:TABS[1].icon,title:"Profile",sub:"Model, spec & price"},
+    {id:"ai",icon:"✦",title:"AI Features",sub:"Benefit & live demo"},
+    {id:"bench",icon:"⚖",title:"Benchmark",sub:"Competitor comparison"},
+    {id:"pitch",icon:"◎",title:"Sales Pitch",sub:"KSP, USP & FABE"},
+    {id:"tech",icon:"☰",title:"Technique",sub:"Sales Technique 1–16"},
+    {id:"sync",icon:"⟳",title:"Sync / Feedback",sub:"Update & your rating"}
+  ];
+  var featuredNames=["Camon 50 Ultra","Pova Curve 2","Camon 50","Spark 50 Pro"];
+  var featured=[];
+  featuredNames.forEach(function(name){
+    for(var i=0;i<tabs.length;i++){
+      if(tabs[i].name.toLowerCase().indexOf(name.toLowerCase())===0){featured.push(i);break;}
+    }
+  });
+  var dayNo=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0).getTime())/86400000);
+  var focus=TECHNIQUES[dayNo%TECHNIQUES.length]||TECHNIQUES[0];
+  var h='<div class="home-dash" data-home-dashboard="v2.6">';
+  h+='<section class="home-hero" aria-label="Premium Home Dashboard">'
+    +'<p class="home-eyebrow">TECNO Benchmark V50 · Premium Home</p>'
+    +'<h2>Assalamu Alaikum,<br>Brand Promoter</h2>'
+    +'<p class="home-lead">আপনার premium sales companion ready। Product, AI, Benchmark, Pitch আর Technique, সব এক জায়গায়।</p>'
+    +'<div class="home-pills"><span class="home-pill">Data <b>'+esc(DATA_DATE)+'</b></span><span class="home-pill">Status <b>'+esc(s.available)+' Available</b></span><span class="home-pill">Version <b>'+esc(APP_VERSION)+'</b></span></div>'
+    +'<div class="home-search"><label class="sr" for="homeSearch">Quick search model</label><input id="homeSearch" type="search" placeholder="Quick search: CAMON, POVA, SPARK…" autocomplete="off"><button type="button" data-home-search>Search</button></div>'
+    +'<div class="home-chips"><button type="button" class="home-chip" data-home-chip="CAMON">CAMON</button><button type="button" class="home-chip" data-home-chip="POVA">POVA</button><button type="button" class="home-chip" data-home-chip="SPARK">SPARK</button></div>'
+    +'</section>';
+  h+='<section class="home-kpis" aria-label="App summary">'
+    +'<div class="home-kpi"><p class="v">'+tabs.length+'</p><p class="l">TECNO Models</p></div>'
+    +'<div class="home-kpi"><p class="v">'+s.products+'</p><p class="l">Products</p></div>'
+    +'<div class="home-kpi"><p class="v">'+s.available+'</p><p class="l">Available</p></div></section>';
+  h+='<section class="home-section" aria-label="Quick shortcuts"><div class="home-section-head"><div><h3>Quick Shortcut</h3><p>এক tap-এ দরকারি section-এ যান</p></div><span class="gold"></span></div><div class="home-shorts">'
+    +shortcuts.map(function(x){return '<button type="button" class="home-short" data-tab="'+x.id+'"><span class="ic" aria-hidden="true">'+x.icon+'</span><span><b>'+esc(x.title)+'</b><small>'+esc(x.sub)+'</small></span></button>';}).join("")
+    +'</div></section>';
+  h+='<section class="home-section" aria-label="Featured TECNO models"><div class="home-section-head"><div><h3>Featured TECNO Models</h3><p>Model tap করলে Profile খুলবে</p></div><span class="gold"></span></div><div class="home-models">'
+    +featured.map(function(i){
+      var info=modelInfo(tabs[i]);
+      return '<article class="home-model"><button type="button" class="home-model-main" data-home-model="'+i+'" data-home-target="profile" aria-label="Open '+esc(info.display)+' profile">'
+        +phoneImg("TECNO",info.model,"home-phone-img")
+        +'<b>'+esc(info.display)+'</b><span class="price">'+esc(bdt(info.price))+'</span><span class="status">'+esc(info.status||"Available")+'</span></button>'
+        +'<div class="home-model-actions"><button type="button" data-home-model="'+i+'" data-home-target="bench">Benchmark</button><button type="button" data-home-model="'+i+'" data-home-target="pitch">Pitch</button></div></article>';
+    }).join("")
+    +'</div></section>';
+  h+='<section class="home-focus" aria-label="Today\'s Focus"><p class="tag">Today\'s Focus · Sales Technique '+esc(focus.no)+'</p><h3>'+esc(focus.title)+'</h3><p>'+esc(focus.situation)+'</p><button type="button" data-home-tech="'+esc(focus.no)+'">Technique পড়ুন →</button></section>';
+  h+='</div>';
+  return h;
+}
+
 function render(){
   renderNav();renderKpis();
+  var searchBox=document.querySelector(".search"),kpiBox=document.getElementById("kpis");
+  if(searchBox)searchBox.style.display=state.tab==="home"?"none":"";
+  if(kpiBox)kpiBox.style.display=state.tab==="home"?"none":"";
   var current=tabs[Math.min(state.modelIdx,Math.max(0,tabs.length-1))];
   var info=modelInfo(current),h="";
-  if(state.tab!=="tech"&&state.tab!=="sync")h+=modelSelector(current,info);
-  if(state.tab==="profile")h+=profileTab(current);
+  if(state.tab!=="home"&&state.tab!=="tech"&&state.tab!=="sync")h+=modelSelector(current,info);
+  if(state.tab==="home")h+=homeTab();
+  else if(state.tab==="profile")h+=profileTab(current);
   else if(state.tab==="ai")h+=aiTab(info);
   else if(state.tab==="bench")h+=benchTab(current);
   else if(state.tab==="pitch")h+=pitchTab(current);
@@ -1333,7 +1438,7 @@ function render(){
   document.getElementById("app").innerHTML=h;
 }
 document.addEventListener("click",function(e){
-  var el=e.target.closest?e.target.closest("[data-tab],[data-model],[data-comp],[data-ai],[data-tech],[data-star],#refreshBtn,#fbSubmit"):null;
+  var el=e.target.closest?e.target.closest("[data-tab],[data-model],[data-comp],[data-ai],[data-tech],[data-star],[data-home-model],[data-home-search],[data-home-chip],[data-home-tech],#refreshBtn,#fbSubmit"):null;
   if(!el)return;
   if(el.id==="refreshBtn"){
     if(refreshPhase==="refreshing")return;
@@ -1488,7 +1593,19 @@ document.addEventListener("click",function(e){
     });
     return;
   }
-  if(el.hasAttribute("data-tab")){state.tab=el.getAttribute("data-tab");render();window.scrollTo(0,0);}
+  if(el.hasAttribute("data-home-search")||el.hasAttribute("data-home-chip")){
+    var q=el.hasAttribute("data-home-chip")?el.getAttribute("data-home-chip"):((document.getElementById("homeSearch")||{}).value||"");
+    state.search=q;var gs=document.getElementById("search");if(gs)gs.value=q;
+    state.tab="profile";render();window.scrollTo(0,0);
+  }
+  else if(el.hasAttribute("data-home-model")){
+    state.modelIdx=Number(el.getAttribute("data-home-model"));state.compIdx=2;
+    state.tab=el.getAttribute("data-home-target")||"profile";render();window.scrollTo(0,0);
+  }
+  else if(el.hasAttribute("data-home-tech")){
+    state.openTech=Number(el.getAttribute("data-home-tech"));state.tab="tech";render();window.scrollTo(0,0);
+  }
+  else if(el.hasAttribute("data-tab")){state.tab=el.getAttribute("data-tab");render();window.scrollTo(0,0);}
   else if(el.hasAttribute("data-model")){state.modelIdx=Number(el.getAttribute("data-model"));state.compIdx=2;render();}
   else if(el.hasAttribute("data-comp")){state.compIdx=Number(el.getAttribute("data-comp"));render();}
   else if(el.hasAttribute("data-ai")){var n=el.getAttribute("data-ai");state.openAi=state.openAi===n?null:n;render();}
@@ -1499,6 +1616,12 @@ document.getElementById("search").addEventListener("input",function(e){
   state.search=e.target.value;
   clearTimeout(searchTimer);
   searchTimer=setTimeout(render,120);
+});
+document.addEventListener("keydown",function(e){
+  if(e.target&&e.target.id==="homeSearch"&&e.key==="Enter"){
+    e.preventDefault();
+    var btn=document.querySelector("[data-home-search]");if(btn)btn.click();
+  }
 });
 document.addEventListener("input",function(e){
   if(!e.target)return;
