@@ -350,6 +350,11 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 .ccar{position:relative;background:#fff;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ccar img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;pointer-events:none}
 .ccar-card{height:118px;flex-shrink:0}
+/* Small Profile grid: one clean picture only, no color controls (Ali, 21 Dec 2026) */
+.cleanphone{display:block;width:100%;height:118px;flex-shrink:0;padding:0;background:#fff;overflow:hidden;touch-action:pan-y}
+.cleanphone img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;pointer-events:none}
+.cleanfeat{height:128px}.cleanhero{height:228px;border-radius:16px;margin-top:12px;background:#fff;overflow:hidden}
+.cleanhero img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
 .ccar-hero{height:228px;border-radius:16px;margin-top:12px}
 .ccar-feat{height:128px}
 .ccar .cnav{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:38px;min-height:38px;border-radius:999px;background:rgba(2,44,192,.82);color:#fff;font-size:18px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 2px 8px rgba(18,39,94,.35)}
@@ -384,7 +389,7 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 .viewer .cdots{display:flex;gap:6px}
 .viewer .cdots button{width:12px;height:12px;min-height:12px;padding:0;border-radius:999px;background:rgba(255,255,255,.35)}
 .viewer .cdots button.on{background:#ffd166;width:26px}
-@media (min-width:768px){.ccar-card{height:132px}.ccar-hero{height:280px}}
+@media (min-width:768px){.ccar-card,.cleanphone{height:132px}.ccar-hero,.cleanhero{height:280px}}
 </style>
 <style id="v50-login-css">
 /* V50 login Design 4 Wave (Ali, 20 Dec 2026): blue wave phone FRONT screen only as full-bleed background, frosted blurry glass card (transparent, backdrop blur), gold Login. No same-ID/password text. */
@@ -472,8 +477,8 @@ body.v50-locked .wrap,body.v50-locked .bottomnav{display:none!important}
    and compares APP_VERSION + APP_BUILD; a push that changes neither
    is invisible to Refresh and BPs keep the old data until the app
    is reopened. */
-var APP_VERSION="v3.1";
-var APP_BUILD="2026-12-21-0045";
+var APP_VERSION="v3.2";
+var APP_BUILD="2026-12-21-0104";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
    date-wise, "TECNO Benchmark BD <date>". Whenever any product is
    added or deleted, or any spec or price changes, set DATA_DATE to
@@ -882,6 +887,21 @@ function colorCarousel(model,title,kind){
     +(multi?'<span class="cdots">'+cols.map(function(x,i){return '<i class="'+(i===idx?"on":"")+'"></i>';}).join("")+'</span>':"")
     +'</div>';
 }
+function cleanPhoneSrc(model){
+  var cols=colorsForModel(model);
+  return cols&&cols.length?__A[cols[0][1]]:phoneImage("TECNO",model);
+}
+function cleanPhoneCard(model,title,attrs,cls){
+  var src=cleanPhoneSrc(model);
+  if(!src)return '<div class="cleanphone '+(cls||"")+'" aria-hidden="true"></div>';
+  return '<button type="button" class="cleanphone '+(cls||"")+'" '+attrs+' aria-label="Open '+esc(title)+' profile">'
+    +'<img src="'+esc(src)+'" alt="'+esc(title)+'" loading="lazy" decoding="async" draggable="false"></button>';
+}
+function cleanPhoneHero(model,title){
+  var src=cleanPhoneSrc(model);
+  if(!src)return "";
+  return '<div class="cleanhero"><img src="'+esc(src)+'" alt="'+esc(title)+'" loading="lazy" decoding="async" draggable="false"></div>';
+}
 function openViewer(title,cols,idx){
   state.viewer={title:title,cols:cols,idx:((idx%cols.length)+cols.length)%cols.length};
   render();
@@ -1234,7 +1254,7 @@ function segmentBar(){
 }
 function segCard(p){
   return '<article class="segcard">'
-    +'<button type="button" class="segimgbtn" data-segimg="'+p.id+'" aria-label="Boro kore dekho TECNO '+esc(p.name)+'">'
+    +'<button type="button" class="segimgbtn" data-segprod="'+p.id+'" aria-label="Open TECNO '+esc(p.name)+' profile">'
     +'<img src="'+__A[p.img]+'" alt="TECNO '+esc(p.name)+'" loading="lazy" decoding="async"></button>'
     +'<button type="button" class="segbdbtn" data-segprod="'+p.id+'" aria-label="Open '+esc(p.name)+' profile">'
     +'<span class="bd"><span class="tp">'+esc(p.type)+'</span><span class="nm">'+esc(p.name)+'</span>'
@@ -1265,7 +1285,7 @@ function segModal(){
   if(!p)return "";
   var h='<div class="segmodal" data-segback role="dialog" aria-modal="true" aria-label="'+esc(p.name)+' profile"><div class="segsheet">'
     +'<button type="button" class="segclose" data-segclose aria-label="Close">✕</button>'
-    +'<button type="button" class="segimgbtn" data-segimg="'+p.id+'" aria-label="Boro kore dekho TECNO '+esc(p.name)+'"><img class="hero-img" src="'+__A[p.img]+'" alt="TECNO '+esc(p.name)+'"></button>'
+    +'<img class="hero-img" src="'+__A[p.img]+'" alt="TECNO '+esc(p.name)+'">'
     +'<h3>'+esc(p.name)+'</h3><p class="vr">'+esc(p.type)+' · '+esc(p.variant)+'</p>'
     +'<p class="pr">'+esc(p.price)+'</p><p class="st '+segStatusClass(p.status)+'">'+esc(p.status)+'</p>'
     +'<h4>Customer Benefit</h4><div class="segbenefit">'+esc(p.benefit)+'</div>'
@@ -1308,7 +1328,7 @@ function modelSelector(current,info){
   var h='<section aria-label="Select TECNO model"><div class="models">';
   h+=vis.map(function(x){
     return '<article class="model'+(x.i===state.modelIdx?" on":"")+'">'
-      +colorCarousel(x.info.model,x.info.display,"card")
+      +cleanPhoneCard(x.info.model,x.info.display,'data-model="'+x.i+'"')
       +'<button type="button" class="capbtn" data-model="'+x.i+'" aria-pressed="'+(x.i===state.modelIdx)+'" aria-label="Select '+esc(x.info.display)+'">'
       +esc(x.info.display)+'<span class="pr">'+esc(bdt(x.info.price))+'</span>'
       +(/stock out/i.test(x.info.status)?'<span class="badge">Stock Out</span>':"")
@@ -1320,7 +1340,7 @@ function modelSelector(current,info){
     +'<div class="hero-row"><h2>'+esc(info.display)+'</h2><p class="price">'+esc(bdt(info.price))+'</p>'
     +'<span class="pill'+(/stock out/i.test(info.status)?" out":"")+'">'+esc(info.status||"Status check করুন")+'</span></div>'
     +'<p class="meta">'+info.competitors+' competitor model-এর সাথে benchmark · Sheet tab: '+esc(fix(current.name))+'</p>'
-    +colorCarousel(info.model,info.display,"hero")+'</div></section>';
+    +(state.tab==="profile"?colorCarousel(info.model,info.display,"hero"):cleanPhoneHero(info.model,info.display))+'</div></section>';
   return h;
 }
 function specRows(tab,col){
@@ -1628,7 +1648,7 @@ function homeTab(){
   h+='<section class="home-section" aria-label="Featured TECNO models"><div class="home-section-head"><div><h3>Featured TECNO Models</h3><p>Model tap করলে Profile খুলবে</p></div><span class="gold"></span></div><div class="home-models">'
     +featured.map(function(i){
       var info=modelInfo(tabs[i]);
-      return '<article class="home-model">'+colorCarousel(info.model,info.display,"feat")
+      return '<article class="home-model">'+cleanPhoneCard(info.model,info.display,'data-home-model="'+i+'" data-home-target="profile"',"cleanfeat")
         +'<button type="button" class="home-model-main" data-home-model="'+i+'" data-home-target="profile" aria-label="Open '+esc(info.display)+' profile">'
         +'<b>'+esc(info.display)+'</b><span class="price">'+esc(bdt(info.price))+'</span><span class="status">'+esc(info.status||"Available")+'</span></button>'
         +'<div class="home-model-actions"><button type="button" data-home-model="'+i+'" data-home-target="bench">Benchmark</button><button type="button" data-home-model="'+i+'" data-home-target="pitch">Pitch</button></div></article>';
@@ -1659,7 +1679,7 @@ function render(){
   if(segOn&&segOn.scrollIntoView)segOn.scrollIntoView({block:"nearest",inline:"center"});
 }
 document.addEventListener("click",function(e){
-  var el=e.target.closest?e.target.closest("[data-cnav],[data-ccar],[data-vclose],[data-vnav],[data-vdot],[data-segimg],[data-tab],[data-model],[data-comp],[data-ai],[data-tech],[data-star],[data-home-model],[data-home-search],[data-home-chip],[data-home-tech],[data-seg],[data-segprod],[data-segclose],[data-segbench],[data-segback],#refreshBtn,#fbSubmit"):null;
+  var el=e.target.closest?e.target.closest("[data-cnav],[data-ccar],[data-vclose],[data-vnav],[data-vdot],[data-tab],[data-model],[data-comp],[data-ai],[data-tech],[data-star],[data-home-model],[data-home-search],[data-home-chip],[data-home-tech],[data-seg],[data-segprod],[data-segclose],[data-segbench],[data-segback],#refreshBtn,#fbSubmit"):null;
   if(!el)return;
   if(el.hasAttribute("data-vclose")){state.viewer=null;render();return;}
   if(el.hasAttribute("data-vnav")&&state.viewer){
@@ -1677,10 +1697,6 @@ document.addEventListener("click",function(e){
     var k2=el.getAttribute("data-ccar"),cols2=PHONE_COLORS[k2];
     openViewer(el.getAttribute("data-ctitle"),cols2,colorIdxFor(k2,cols2.length));
     state.viewer.key=k2;render();return;}
-  if(el.hasAttribute("data-segimg")){
-    var sp=null;for(var sgi=0;sgi<SEG_PRODUCTS.length;sgi++)if(SEG_PRODUCTS[sgi].id===el.getAttribute("data-segimg"))sp=SEG_PRODUCTS[sgi];
-    if(sp)openViewer("TECNO "+sp.name,[[sp.type+" \u00B7 "+sp.variant,sp.img]],0);
-    return;}
   if(el.id==="refreshBtn"){
     if(refreshPhase==="refreshing")return;
     if(navigator.onLine===false){
