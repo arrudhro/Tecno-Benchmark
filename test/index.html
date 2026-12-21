@@ -39,6 +39,7 @@ main{flex:1;min-width:0;padding:8px 12px 110px}
 .side-nav{margin-top:24px;display:grid;gap:4px}
 .side-nav button{display:flex;align-items:center;gap:12px;min-height:44px;width:100%;text-align:left;padding:0 12px;border-radius:12px;font-size:14px;font-weight:600;color:#fff}
 .side-nav button.on{background:#fff;color:var(--deep)}
+.side-nav button>span:first-child{font-size:19px;line-height:1;display:inline-flex;align-items:center;justify-content:center;width:22px;flex:0 0 22px}
 .side-sync{margin-top:auto;background:rgba(0,31,144,.6);border-radius:12px;padding:12px;font-size:12px}
 .side-sync b{color:#fff}
 .topbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo title actions";align-items:center;column-gap:10px;row-gap:6px;min-width:0}
@@ -538,8 +539,8 @@ body.v50-locked .wrap,body.v50-locked .bottomnav{display:none!important}
    and compares APP_VERSION + APP_BUILD; a push that changes neither
    is invisible to Refresh and BPs keep the old data until the app
    is reopened. */
-var APP_VERSION="v3.7";
-var APP_BUILD="2026-12-21-1544";
+var APP_VERSION="v3.8";
+var APP_BUILD="2026-12-21-1616";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
    date-wise, "TECNO Benchmark BD <date>". Whenever any product is
    added or deleted, or any spec or price changes, set DATA_DATE to
@@ -580,7 +581,7 @@ var TABS=[
  {id:"profile",label:"Profile",full:"Product Profile",icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2" width="11" height="20" rx="2.6"/><path d="M10.4 5h3.2"/><path d="M10.2 18.8h3.6"/></svg>'},
  {id:"ai",label:"AI",full:"AI Features",icon:"✦"},
  {id:"bench",label:"Benchmark",full:"Competitive Benchmark",icon:"⚖"},
- {id:"pitch",label:"Pitch",full:"Sales Pitch",icon:"◎"},
+ {id:"pitch",label:"Pitch",full:"Sales Pitch",icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5v3l3.5.7L16 19V5L6.5 9.8z"/><path d="M7 14.8 8.6 20h3L10.2 15.6"/><path d="M18.5 9a4.2 4.2 0 0 1 0 6"/><path d="M20.8 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>'},
  {id:"tech",label:"Technique",full:"Sales Technique",icon:"☰"},
  {id:"sync",label:"About",full:"About TECNO",icon:"ⓘ"}
 ];
