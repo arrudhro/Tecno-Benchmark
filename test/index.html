@@ -525,8 +525,8 @@ body.v50-locked .wrap,body.v50-locked .bottomnav{display:none!important}
    and compares APP_VERSION + APP_BUILD; a push that changes neither
    is invisible to Refresh and BPs keep the old data until the app
    is reopened. */
-var APP_VERSION="v3.3";
-var APP_BUILD="2026-12-21-1042";
+var APP_VERSION="v3.4";
+var APP_BUILD="2026-12-21-1109";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
    date-wise, "TECNO Benchmark BD <date>". Whenever any product is
    added or deleted, or any spec or price changes, set DATA_DATE to
@@ -1723,19 +1723,47 @@ function render(){
   else if(state.tab==="tech")h+=techTab();
   else if(state.tab==="sync")h+=syncTab();
   document.getElementById("app").innerHTML=h+segModal()+viewerHtml();
-  var segOn=document.querySelector(".segbar button.on");
-  if(segOn&&segOn.scrollIntoView)segOn.scrollIntoView({block:"nearest",inline:"center"});
+  /* Keep active segment tab visible horizontally ONLY. scrollIntoView
+     here also scrolled the page vertically to the segbar on every
+     Profile render, so tapping any product jumped back to the top
+     (Ali video, 21 Dec 2026). AI/Benchmark have no segbar, no jump. */
+  var segBar=document.querySelector(".segbar"),segOn=segBar?segBar.querySelector("button.on"):null;
+  if(segBar&&segOn)segBar.scrollLeft=Math.max(0,segOn.offsetLeft-(segBar.clientWidth-segOn.offsetWidth)/2);
+}
+function renderKeepScroll(anchorEl){
+  var y=window.scrollY||document.documentElement.scrollTop||0;
+  /* Anchor the tapped element too: selecting a model can change the
+     hero/spec height above the price chart, so absolute scrollY alone
+     would still shift the tapped bar on screen. */
+  var aTop=null,aSel=null;
+  if(anchorEl&&anchorEl.getBoundingClientRect){
+    aTop=anchorEl.getBoundingClientRect().top;
+    var dm=anchorEl.getAttribute&&anchorEl.getAttribute("data-model");
+    var dp=anchorEl.getAttribute&&anchorEl.getAttribute("data-segprod");
+    var cls=(anchorEl.className&&anchorEl.className.baseVal!==undefined)?anchorEl.className.baseVal:String(anchorEl.className||"");
+    cls=cls.trim().split(/\s+/)[0];
+    if(dm!==null&&cls)aSel="."+cls+'[data-model="'+dm+'"]';
+    else if(dp!==null&&cls)aSel="."+cls+'[data-segprod="'+dp+'"]';
+  }
+  render();
+  var restore=function(){
+    window.scrollTo(0,y);
+    if(aSel){var n=document.querySelector(aSel);
+      if(n)window.scrollBy(0,n.getBoundingClientRect().top-aTop);}
+  };
+  restore();
+  if(window.requestAnimationFrame)requestAnimationFrame(restore);
 }
 document.addEventListener("click",function(e){
   var el=e.target.closest?e.target.closest("[data-cnav],[data-ccar],[data-vclose],[data-vnav],[data-vdot],[data-tab],[data-model],[data-comp],[data-ai],[data-tech],[data-star],[data-home-model],[data-home-search],[data-home-chip],[data-home-tech],[data-seg],[data-segprod],[data-segclose],[data-segbench],[data-segback],#refreshBtn,#fbSubmit"):null;
   if(!el)return;
-  if(el.hasAttribute("data-vclose")){state.viewer=null;render();return;}
+  if(el.hasAttribute("data-vclose")){state.viewer=null;renderKeepScroll();return;}
   if(el.hasAttribute("data-vnav")&&state.viewer){
     var vv=state.viewer;vv.idx=((vv.idx+Number(el.getAttribute("data-vnav")))%vv.cols.length+vv.cols.length)%vv.cols.length;
-    if(vv.key)state.colorIdx[vv.key]=vv.idx;render();return;}
+    if(vv.key)state.colorIdx[vv.key]=vv.idx;renderKeepScroll();return;}
   if(el.hasAttribute("data-vdot")&&state.viewer){
     state.viewer.idx=Number(el.getAttribute("data-vdot"));
-    if(state.viewer.key)state.colorIdx[state.viewer.key]=state.viewer.idx;render();return;}
+    if(state.viewer.key)state.colorIdx[state.viewer.key]=state.viewer.idx;renderKeepScroll();return;}
   if(el.hasAttribute("data-cnav")){
     var car=el.closest("[data-ccar]");if(car){var ck=car.getAttribute("data-ccar");
       setColor(ck,colorIdxFor(ck,PHONE_COLORS[ck].length)+Number(el.getAttribute("data-cnav")));}
@@ -1744,7 +1772,7 @@ document.addEventListener("click",function(e){
     if(window.__ccarSwiped&&Date.now()-window.__ccarSwiped<350)return;
     var k2=el.getAttribute("data-ccar"),cols2=PHONE_COLORS[k2];
     openViewer(el.getAttribute("data-ctitle"),cols2,colorIdxFor(k2,cols2.length));
-    state.viewer.key=k2;render();return;}
+    state.viewer.key=k2;renderKeepScroll();return;}
   if(el.id==="refreshBtn"){
     if(refreshPhase==="refreshing")return;
     if(navigator.onLine===false){
@@ -1914,17 +1942,17 @@ document.addEventListener("click",function(e){
   else if(el.hasAttribute("data-home-tech")){
     state.openTech=Number(el.getAttribute("data-home-tech"));state.tab="tech";render();window.scrollTo(0,0);
   }
-  else if(el.hasAttribute("data-segclose")){state.segOpen=null;render();}
-  else if(el.hasAttribute("data-segback")){if(e.target===el){state.segOpen=null;render();}}
+  else if(el.hasAttribute("data-segclose")){state.segOpen=null;renderKeepScroll();}
+  else if(el.hasAttribute("data-segback")){if(e.target===el){state.segOpen=null;renderKeepScroll();}}
   else if(el.hasAttribute("data-segbench")){
     var bn=el.getAttribute("data-segbench");
     for(var bi=0;bi<tabs.length;bi++)if(tabs[bi].name===bn){state.modelIdx=bi;break;}
     state.compIdx=2;state.segOpen=null;state.tab="bench";render();window.scrollTo(0,0);
   }
-  else if(el.hasAttribute("data-segprod")){state.segOpen=el.getAttribute("data-segprod");render();}
+  else if(el.hasAttribute("data-segprod")){state.segOpen=el.getAttribute("data-segprod");renderKeepScroll(el);}
   else if(el.hasAttribute("data-seg")){state.segment=el.getAttribute("data-seg");state.segOpen=null;render();}
   else if(el.hasAttribute("data-tab")){state.tab=el.getAttribute("data-tab");state.segOpen=null;render();window.scrollTo(0,0);}
-  else if(el.hasAttribute("data-model")){state.modelIdx=Number(el.getAttribute("data-model"));state.compIdx=2;render();}
+  else if(el.hasAttribute("data-model")){state.modelIdx=Number(el.getAttribute("data-model"));state.compIdx=2;renderKeepScroll(el);}
   else if(el.hasAttribute("data-comp")){state.compIdx=Number(el.getAttribute("data-comp"));render();}
   else if(el.hasAttribute("data-ai")){var n=el.getAttribute("data-ai");state.openAi=state.openAi===n?null:n;render();}
   else if(el.hasAttribute("data-tech")){var no=Number(el.getAttribute("data-tech"));state.openTech=state.openTech===no?null:no;render();}
@@ -1936,11 +1964,11 @@ document.getElementById("search").addEventListener("input",function(e){
   searchTimer=setTimeout(render,120);
 });
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&state.viewer){state.viewer=null;render();return;}
+  if(e.key==="Escape"&&state.viewer){state.viewer=null;renderKeepScroll();return;}
   if(state.viewer&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){
     var av=state.viewer;av.idx=((av.idx+(e.key==="ArrowRight"?1:-1))%av.cols.length+av.cols.length)%av.cols.length;
-    if(av.key)state.colorIdx[av.key]=av.idx;render();return;}
-  if(e.key==="Escape"&&state.segOpen){state.segOpen=null;render();return;}
+    if(av.key)state.colorIdx[av.key]=av.idx;renderKeepScroll();return;}
+  if(e.key==="Escape"&&state.segOpen){state.segOpen=null;renderKeepScroll();return;}
   if(e.target&&e.target.id==="homeSearch"&&e.key==="Enter"){
     e.preventDefault();
     var btn=document.querySelector("[data-home-search]");if(btn)btn.click();
