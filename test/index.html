@@ -10,6 +10,8 @@
 <meta name="description" content="TECNO Verse mobile web app for TECNO trainers, TBP and TECNO Brand Fighters in Bangladesh. Product Profile, AI Features, Competitive Benchmark, Sales Pitch, Sales Technique.">
 <link rel="icon" href="data:,">
 <title>TECNO Verse</title>
+<meta name="tecno-app-version" content="v4.9">
+<meta name="tecno-app-build" content="2026-12-22-1503">
 <meta name="application-name" content="TECNO Verse">
 <meta name="apple-mobile-web-app-title" content="TECNO Verse">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -655,8 +657,8 @@ body.v50-locked .wrap,body.v50-locked .bottomnav{display:none!important}
  and compares APP_VERSION + APP_BUILD; a push that changes neither
  is invisible to Refresh and BPs keep the old data until the app
  is reopened. */
-var APP_VERSION="v4.8";
-var APP_BUILD="2026-12-22-1411";
+var APP_VERSION="v4.9";
+var APP_BUILD="2026-12-22-1503";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
  date-wise, "TECNO Benchmark BD <date>". Whenever any product is
  added or deleted, or any spec or price changes, set DATA_DATE to
@@ -2060,7 +2062,7 @@ document.addEventListener("click",function(e){
  }catch(e5){checkUrl=location.pathname+"?refreshCheck="+Date.now();}
  fetch(checkUrl,{
  cache:"no-store",
- headers:{"Range":"bytes=0-131071"},
+ headers:{"Range":"bytes=0-524287"},
  signal:ctrl?ctrl.signal:undefined
  }).then(function(r){
  if(!r.ok&&r.status!==206)throw new Error("http "+r.status);
@@ -2070,9 +2072,9 @@ document.addEventListener("click",function(e){
  return reader.read().then(function(res){
  if(res.done)return buf;
  buf+=decoder.decode(res.value,{stream:true});
- var hasVer=/APP_VERSION="[^"]+"/.test(buf);
- var hasBuild=/APP_BUILD="[^"]+"/.test(buf);
- if((hasVer&&hasBuild)||buf.length>262144){
+ var hasVer=/tecno-app-version/.test(buf)||/APP_VERSION="[^"]+"/.test(buf);
+ var hasBuild=/tecno-app-build/.test(buf)||/APP_BUILD="[^"]+"/.test(buf);
+ if((hasVer&&hasBuild)||buf.length>600000){
  try{reader.cancel();}catch(e6){}
  return buf;
  }
@@ -2082,8 +2084,8 @@ document.addEventListener("click",function(e){
  return pump();
  }).then(function(head){
  clearTimeout(abortTimer);
- var mv=head.match(/APP_VERSION="([^"]+)"/);
- var mb=head.match(/APP_BUILD="([^"]+)"/);
+ var mv=head.match(/name="tecno-app-version" content="([^"]+)"/)||head.match(/APP_VERSION="([^"]+)"/);
+ var mb=head.match(/name="tecno-app-build" content="([^"]+)"/)||head.match(/APP_BUILD="([^"]+)"/);
  if(!mv){
  finishFailed("Version check করা যায়নি। একটু পরে আবার Refresh চাপুন।");
  return;
