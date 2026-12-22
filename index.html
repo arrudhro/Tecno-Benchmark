@@ -10,8 +10,8 @@
 <meta name="description" content="TECNO Verse mobile web app for TECNO trainers, TBP and TECNO Brand Fighters in Bangladesh. Product Profile, AI Features, Competitive Benchmark, Sales Pitch, Sales Technique.">
 <link rel="icon" href="data:,">
 <title>TECNO Verse</title>
-<meta name="tecno-app-version" content="v5.4">
-<meta name="tecno-app-build" content="2026-12-22-1645">
+<meta name="tecno-app-version" content="v5.5">
+<meta name="tecno-app-build" content="2026-12-22-1700">
 <meta name="application-name" content="TECNO Verse">
 <meta name="apple-mobile-web-app-title" content="TECNO Verse">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -584,9 +584,9 @@ body.v50-locked .wrap,body.v50-locked .bottomnav{display:none!important}
  <h1>Team <span>Access</span></h1>
  <p class="tagline">Trainer + TECNO Brand Fighters team-er premium workspace</p>
  <label for="v50-uid">User ID</label>
- <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.4-6 8-6s6.4 2 8 6"/></svg><input id="v50-uid" name="username" type="text" inputmode="numeric" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="12" pattern="[0-9]*" placeholder="আপনার ID দিন" required></div>
+ <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.4-6 8-6s6.4 2 8 6"/></svg><input id="v50-uid" name="username" type="text" inputmode="numeric" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="12" pattern="[0-9]*" placeholder="BD ছাড়া ID দিন" required></div>
  <label for="v50-pw">Password</label>
- <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="v50-pw" name="password" type="password" inputmode="numeric" autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength="12" pattern="[0-9]*" placeholder="Password দিন" required><button class="toggle" id="v50-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+ <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="v50-pw" name="password" type="password" inputmode="numeric" autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength="12" pattern="[0-9]*" placeholder="BD ছাড়া Password দিন" required><button class="toggle" id="v50-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
  <button class="login-btn" type="submit" id="v50-btn"><span class="spinner" aria-hidden="true"></span><span id="v50-btn-text">Login</span></button>
  <div class="err" id="v50-err" role="alert"></div>
  </form><script>
@@ -677,8 +677,8 @@ if(bt)bt.textContent="Check হচ্ছে...";
  and compares APP_VERSION + APP_BUILD; a push that changes neither
  is invisible to Refresh and BPs keep the old data until the app
  is reopened. */
-var APP_VERSION="v5.4";
-var APP_BUILD="2026-12-22-1645";
+var APP_VERSION="v5.5";
+var APP_BUILD="2026-12-22-1700";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
  date-wise, "TECNO Benchmark BD <date>". Whenever any product is
  added or deleted, or any spec or price changes, set DATA_DATE to
@@ -2394,7 +2394,7 @@ toggle.addEventListener("click",function(){var show=pwEl.type==="password";pwEl.
 uidEl.addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();pwEl.focus();}});
 reflectLockout();
 logout.addEventListener("click",function(){clearSession();pwEl.value="";var last=lastId();if(last)uidEl.value=last;lock();reflectLockout();});
-function canonId(x){return String(x||"").trim().toUpperCase().replace(/^BD(?=\d)/,"");} async function doLogin(id,pw){ id=canonId(id); pw=canonId(pw);
+function canonId(x){return String(x||"").trim().toUpperCase();} async function doLogin(id,pw){ id=canonId(id); pw=canonId(pw);
  if(checking||waitMs()>0){setBusy(false,"Login");showLoading(false);reflectLockout();return;}
  err.style.display="none";checking=true;setBusy(true,"Check হচ্ছে...");showLoading(true);
  try{
