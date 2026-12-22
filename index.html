@@ -10,8 +10,8 @@
 <meta name="description" content="TECNO Verse mobile web app for TECNO trainers, TBP and TECNO Brand Fighters in Bangladesh. Product Profile, AI Features, Competitive Benchmark, Sales Pitch, Sales Technique.">
 <link rel="icon" href="data:,">
 <title>TECNO Verse</title>
-<meta name="tecno-app-version" content="v5.1">
-<meta name="tecno-app-build" content="2026-12-22-1615">
+<meta name="tecno-app-version" content="v5.2">
+<meta name="tecno-app-build" content="2026-12-22-1625">
 <meta name="application-name" content="TECNO Verse">
 <meta name="apple-mobile-web-app-title" content="TECNO Verse">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -677,8 +677,8 @@ if(bt)bt.textContent="Check হচ্ছে...";
  and compares APP_VERSION + APP_BUILD; a push that changes neither
  is invisible to Refresh and BPs keep the old data until the app
  is reopened. */
-var APP_VERSION="v5.1";
-var APP_BUILD="2026-12-22-1615";
+var APP_VERSION="v5.2";
+var APP_BUILD="2026-12-22-1625";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
  date-wise, "TECNO Benchmark BD <date>". Whenever any product is
  added or deleted, or any spec or price changes, set DATA_DATE to
@@ -1921,9 +1921,9 @@ function homeTab(){
  var h='<div class="home-dash" data-home-dashboard="v2.9">';
  h+='<section class="home-hero" aria-label="Premium Home Dashboard">'
  +'<p class="home-eyebrow">TECNO Verse · Premium Home</p>'
- +'<h2>আসসালামু আলাইকুম,<br>'+esc(_un)+'</h2>'
+ +'<h2>আসসালামু আলাইকুম<br>&quot;'+esc(_un)+'&quot;</h2>'
+ +'<p class="home-lead" style="margin-top:10px">Welcome to premium brand<br>&quot;TECNO Verse premium home application&quot;</p>'
  +'<p class="home-note" style="position:relative;z-index:1;margin:8px 0 0;font-size:14.5px;font-weight:700;color:#ffd166">'+esc(_note)+'</p>'
- +'<p class="home-lead">আপনার premium sales companion ready। Product, AI, Benchmark, Pitch আর Technique, সব এক জায়গায়।</p>'
  +'<div class="home-pills"><span class="home-pill">Data <b>'+esc(DATA_DATE)+'</b></span><span class="home-pill">TECNO Verse · <b>'+esc(APP_VERSION)+'</b></span></div>'
  +'<div class="home-search"><label class="sr" for="homeSearch">Quick search model</label><input id="homeSearch" type="search" placeholder="Quick search: CAMON, Watch, MEGABOOK, Buds…" autocomplete="off"><button type="button" data-home-search>Search</button></div>'
  +'<div class="home-chips"><button type="button" class="home-chip" data-home-chip="CAMON">CAMON</button><button type="button" class="home-chip" data-home-chip="POVA">POVA</button><button type="button" class="home-chip" data-home-chip="SPARK">SPARK</button></div>'
