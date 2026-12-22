@@ -511,7 +511,7 @@ input::placeholder,textarea::placeholder{font-weight:700;opacity:.85}
  transparent, NO backdrop blur, no continuous animations, so
  scrolling/typing stays smooth on low-end Android WebView. Gold accent,
  no blue frame, no same-ID/password text. */
-#v50-login{position:fixed;inset:0;height:100dvh;z-index:9999;display:flex;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));background:radial-gradient(95% 55% at 88% -12%,rgba(74,163,255,.55),rgba(74,163,255,0) 62%),radial-gradient(75% 48% at -12% 108%,rgba(255,209,102,.26),rgba(255,209,102,0) 62%),radial-gradient(60% 42% at 50% 112%,rgba(23,64,212,.65),rgba(23,64,212,0) 70%),linear-gradient(158deg,#051a63 0%,#022ec0 46%,#010a30 100%);isolation:isolate}
+#v50-login{position:fixed;inset:0;height:100dvh;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));background:radial-gradient(95% 55% at 88% -12%,rgba(74,163,255,.55),rgba(74,163,255,0) 62%),radial-gradient(75% 48% at -12% 108%,rgba(255,209,102,.26),rgba(255,209,102,0) 62%),radial-gradient(60% 42% at 50% 112%,rgba(23,64,212,.65),rgba(23,64,212,0) 70%),linear-gradient(158deg,#051a63 0%,#022ec0 46%,#010a30 100%);isolation:isolate}
 #v50-login::before,#v50-login::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
 #v50-login::before{background:linear-gradient(115deg,rgba(140,200,255,0) 40%,rgba(140,200,255,.17) 47%,rgba(255,255,255,.06) 50%,rgba(140,200,255,0) 57%),linear-gradient(115deg,rgba(255,209,102,0) 63%,rgba(255,209,102,.13) 67%,rgba(255,209,102,0) 73%),linear-gradient(115deg,rgba(140,200,255,0) 12%,rgba(140,200,255,.10) 16%,rgba(140,200,255,0) 21%)}
 #v50-login::after{background:radial-gradient(circle at 92% 14%,rgba(255,255,255,0) 116px,rgba(255,255,255,.16) 117px,rgba(255,255,255,0) 119px),radial-gradient(circle at 92% 14%,rgba(255,255,255,0) 168px,rgba(255,209,102,.14) 169px,rgba(255,209,102,0) 171px),radial-gradient(circle at 4% 96%,rgba(255,255,255,0) 132px,rgba(140,200,255,.15) 133px,rgba(140,200,255,0) 135px)}
@@ -578,7 +578,7 @@ body.v50-locked .wrap,body.v50-locked .bottomnav{display:none!important}
 #v50-loading.on{display:flex}
 #v50-loading .bigspin{width:58px;height:58px;border-radius:999px;border:6px solid rgba(255,255,255,.28);border-top-color:#ffd166;animation:v50Spin .75s linear infinite}
 
-#v50-login .daily-quote{margin:2px auto 4px;max-width:320px;padding:12px 14px 10px;border-top:1px solid rgba(255,209,102,.45);border-bottom:1px solid rgba(255,209,102,.45)}
+#v50-login .daily-quote{margin:16px auto 0;width:100%;max-width:392px;text-align:center;color:#fff;padding:12px 14px 10px;border-top:1px solid rgba(255,209,102,.45);border-bottom:1px solid rgba(255,209,102,.45)}
 #v50-login .daily-quote p{margin:0;font-family:Georgia,'Times New Roman',serif!important;font-style:italic;font-weight:600!important;font-size:16.5px;line-height:1.55;color:#fff;text-shadow:0 1px 8px rgba(0,10,60,.8)}
 #v50-login .daily-quote p::before{content:"\201C";color:#ffd166;font-size:22px;line-height:0}
 #v50-login .daily-quote p::after{content:"\201D";color:#ffd166;font-size:22px;line-height:0}
@@ -590,14 +590,15 @@ body.v50-locked .wrap,body.v50-locked .bottomnav{display:none!important}
  <div class="brandline"><span class="wordmark">TECNO</span><span class="v50badge">Verse</span></div>
  <h1>Team <span>Access</span></h1>
  <p class="tagline">Trainer + TECNO Brand Fighters team-er premium workspace</p>
-<blockquote class="daily-quote" aria-label="Daily motivational quote"><p id="v50-quote-text"></p><cite id="v50-quote-author"></cite></blockquote>
  <label for="v50-uid">User ID</label>
  <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.4-6 8-6s6.4 2 8 6"/></svg><input id="v50-uid" name="username" type="text" inputmode="numeric" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="12" pattern="[0-9]*" placeholder="আপনার ID দিন" required></div>
  <label for="v50-pw">Password</label>
  <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="v50-pw" name="password" type="password" inputmode="numeric" autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength="12" pattern="[0-9]*" placeholder="Password দিন" required><button class="toggle" id="v50-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
  <button class="login-btn" type="submit" id="v50-btn"><span class="spinner" aria-hidden="true"></span><span id="v50-btn-text">Login</span></button>
  <div class="err" id="v50-err" role="alert"></div>
- </form><script>
+ </form>
+<blockquote class="daily-quote" aria-label="Daily motivational quote"><p id="v50-quote-text"></p><cite id="v50-quote-author"></cite></blockquote>
+<script>
 /* Early login guard (Ali fix 22 Dec 2026): the form is in the early HTML
 but the main login handler sits after ~13MB of synchronous asset scripts.
 Tapping Login before that script ran did a default form GET reload
@@ -730,7 +731,7 @@ if(bt)bt.textContent="Check হচ্ছে...";
  is invisible to Refresh and BPs keep the old data until the app
  is reopened. */
 var APP_VERSION="v5.8";
-var APP_BUILD="2026-12-22-1725";
+var APP_BUILD="2026-12-22-1730";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
  date-wise, "TECNO Benchmark BD <date>". Whenever any product is
  added or deleted, or any spec or price changes, set DATA_DATE to
