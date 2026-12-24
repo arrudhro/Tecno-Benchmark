@@ -11,11 +11,11 @@
 <link rel="icon" href="data:,">
 <title>TECNO Verse</title>
 <meta name="tecno-app-version" content="v6.1">
-<meta name="tecno-app-build" content="2026-12-24-1903">
+<meta name="tecno-app-build" content="2026-12-24-1904">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>/* Cache-bust (Ali, 22 Dec 2026): phone WebView held old cached page after pushes. Force one fresh load per build. */(function(){try{if(location.protocol==="file:")return;var u=new URL(location.href);if(u.searchParams.get("tecnoBuild")!=="2026-12-24-1903"){u.searchParams.set("tecnoBuild","2026-12-24-1903");location.replace(u.toString());}}catch(e){}})();</script>
+<script>/* Cache-bust (Ali, 22 Dec 2026): phone WebView held old cached page after pushes. Force one fresh load per build. */(function(){try{if(location.protocol==="file:")return;var u=new URL(location.href);if(u.searchParams.get("tecnoBuild")!=="2026-12-24-1904"){u.searchParams.set("tecnoBuild","2026-12-24-1904");location.replace(u.toString());}}catch(e){}})();</script>
 <meta name="application-name" content="TECNO Verse">
 <meta name="apple-mobile-web-app-title" content="TECNO Verse">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -714,7 +714,7 @@ if(bt)bt.textContent="Check হচ্ছে...";
  is invisible to Refresh and BPs keep the old data until the app
  is reopened. */
 var APP_VERSION="v6.1";
-var APP_BUILD="2026-12-24-1903";
+var APP_BUILD="2026-12-24-1904";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
  date-wise, "TECNO Benchmark BD <date>". Whenever any product is
  added or deleted, or any spec or price changes, set DATA_DATE to
@@ -1079,6 +1079,9 @@ function cleanScoreValue(label,value){var v=fix(value);
 var normKey=function(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");};
 function phoneImage(brand,model){
  var b=normKey(brand),m=normKey(String(model||"").replace(/\(.*?\)/g,"").replace(/\b\d+\+\d+\b/g,"").replace(/^TECNO\s+/i,"")),full=normKey(model);
+ var alias={camon50ultra5g:"tecnocamon50ultra8256",camon50ultra:"tecnocamon50ultra8256",spark50c:"tecnospark50c464",megapadse:"tecnomegapadse4128",megapadse2:"tecnomegapadse24128"};
+ if(m==="spark50")alias.spark50=full.indexOf("1286")>-1?"tecnospark506128":"tecnospark504128";
+ if(alias[m]&&PHONE_IMAGES[alias[m]]!=null&&__A[PHONE_IMAGES[alias[m]]])return __A[PHONE_IMAGES[alias[m]]];
  var cands=[b+full,b+m,m,full],i,k;
  for(i=0;i<cands.length;i++)if(PHONE_IMAGES[cands[i]]!=null&&__A[PHONE_IMAGES[cands[i]]])return __A[PHONE_IMAGES[cands[i]]];
  var keys=Object.keys(PHONE_IMAGES);
@@ -1101,7 +1104,7 @@ function colorKeyForModel(model){
  var m=normKey(String(model||"").replace(/\(.*?\)/g,"").replace(/\b\d+\+\d+\b/g,"").replace(/^TECNO\s+/i,""));
  var map={pop20c:"pop20c",sparkgo3:"sparkgo3",spark50:"spark50",spark50c:"spark50c",
  spark505g:"spark505g",povaslim5g:"povaslim",spark50pro:"spark50pro",camon50:"camon50",
- povacurve25g:"povacurve2",camon50ultra:"camon50ultra",camonair:"camonair",camonslim5g:"camonslim"};
+ povacurve25g:"povacurve2",camon50ultra:"camon50ultra",camon50ultra5g:"camon50ultra",camonair:"camonair",camonslim5g:"camonslim"};
  return map[m]||null;
 }
 function colorsForModel(model){var k=colorKeyForModel(model);return k?PHONE_COLORS[k]:null;}
