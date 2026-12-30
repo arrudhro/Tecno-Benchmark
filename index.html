@@ -10,12 +10,12 @@
 <meta name="description" content="TECNO Verse mobile web app for TECNO trainers, TBP and TECNO Brand Fighters in Bangladesh. Product Profile, AI Features, Competitive Benchmark, Sales Pitch, Sales Technique.">
 <link rel="icon" href="data:,">
 <title>TECNO Verse</title>
-<meta name="tecno-app-version" content="v6.5">
-<meta name="tecno-app-build" content="2026-12-27-2139">
+<meta name="tecno-app-version" content="v6.6">
+<meta name="tecno-app-build" content="2026-12-30-1937">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>/* Cache-bust (Ali, 22 Dec 2026): phone WebView held old cached page after pushes. Force one fresh load per build. */(function(){try{if(location.protocol==="file:")return;var u=new URL(location.href);if(u.searchParams.get("tecnoBuild")!=="2026-12-27-2139"){u.searchParams.set("tecnoBuild","2026-12-27-2139");location.replace(u.toString());}}catch(e){}})();</script>
+<script>/* Cache-bust (Ali, 22 Dec 2026): phone WebView held old cached page after pushes. Force one fresh load per build. */(function(){try{if(location.protocol==="file:")return;var u=new URL(location.href);if(u.searchParams.get("tecnoBuild")!=="2026-12-30-1937"){u.searchParams.set("tecnoBuild","2026-12-30-1937");location.replace(u.toString());}}catch(e){}})();</script>
 <meta name="application-name" content="TECNO Verse">
 <meta name="apple-mobile-web-app-title" content="TECNO Verse">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -724,8 +724,8 @@ if(bt)bt.textContent="Check হচ্ছে...";
  and compares APP_VERSION + APP_BUILD; a push that changes neither
  is invisible to Refresh and BPs keep the old data until the app
  is reopened. */
-var APP_VERSION="v6.5";
-var APP_BUILD="2026-12-27-2139";
+var APP_VERSION="v6.6";
+var APP_BUILD="2026-12-30-1937";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
  date-wise, "TECNO Benchmark BD <date>". Whenever any product is
  added or deleted, or any spec or price changes, set DATA_DATE to
@@ -734,6 +734,10 @@ var APP_BUILD="2026-12-27-2139";
  (applied right after DATA below), so they always move together;
  never edit them separately. */
 var DATA_DATE="27 December 2026";
+/* Home Data pill (Ali, 30 Dec 2026): show the current date every day
+ (Asia/Dhaka), not the static data date. DATA_DATE above stays the
+ true data-source date for About/Data Source. */
+function todayLabel(){try{return new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Dhaka"}).format(new Date());}catch(e){var d=new Date(),m=["January","February","March","April","May","June","July","August","September","October","November","December"];return d.getDate()+" "+m[d.getMonth()]+" "+d.getFullYear();}}
 /* Ali's picture: keep the path in a JS string variable, never inside
  an HTML attribute string. The GitHub deploy transform swaps asset
  path literals for embedded data; inside an attribute that produced
@@ -1975,7 +1979,7 @@ function homeTab(){
  +_greet
  +'<p class="home-lead" style="margin-top:10px">Welcome to premium brand<br>&quot;TECNO Verse premium home application&quot;</p>'
  +'<p class="home-note" style="position:relative;z-index:1;margin:8px 0 0;font-size:14.5px;font-weight:700;color:#ffd166">'+esc(_note)+'</p>'
- +'<div class="home-pills"><span class="home-pill">Data <b>'+esc(DATA_DATE)+'</b></span><span class="home-pill">TECNO Verse · <b>'+esc(APP_VERSION)+'</b></span></div>'
+ +'<div class="home-pills"><span class="home-pill">Data <b>'+esc(todayLabel())+'</b></span><span class="home-pill">TECNO Verse · <b>'+esc(APP_VERSION)+'</b></span></div>'
  +'<div class="home-search"><label class="sr" for="homeSearch">Quick search model</label><input id="homeSearch" type="search" placeholder="Search: Product, AI Feature, Competitor, Sales Skill…" autocomplete="off"><button type="button" data-home-search>Search</button></div>'
  +'<div class="home-chips"><button type="button" class="home-chip" data-home-chip="CAMON">CAMON</button><button type="button" class="home-chip" data-home-chip="POVA">POVA</button><button type="button" class="home-chip" data-home-chip="SPARK">SPARK</button></div>'
  +'</section>';
