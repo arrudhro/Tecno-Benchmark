@@ -11,11 +11,11 @@
 <link rel="icon" href="data:,">
 <title>TECNO Verse</title>
 <meta name="tecno-app-version" content="v6.6">
-<meta name="tecno-app-build" content="2027-01-02-1125">
+<meta name="tecno-app-build" content="2027-01-02-1141">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>/* Cache-bust (Ali, 22 Dec 2026): phone WebView held old cached page after pushes. Force one fresh load per build. */(function(){try{if(location.protocol==="file:")return;var u=new URL(location.href);if(u.searchParams.get("tecnoBuild")!=="2027-01-02-1125"){u.searchParams.set("tecnoBuild","2027-01-02-1125");location.replace(u.toString());}}catch(e){}})();</script>
+<script>/* Cache-bust (Ali, 22 Dec 2026): phone WebView held old cached page after pushes. Force one fresh load per build. */(function(){try{if(location.protocol==="file:")return;var u=new URL(location.href);if(u.searchParams.get("tecnoBuild")!=="2027-01-02-1141"){u.searchParams.set("tecnoBuild","2027-01-02-1141");location.replace(u.toString());}}catch(e){}})();</script>
 <meta name="application-name" content="TECNO Verse">
 <meta name="apple-mobile-web-app-title" content="TECNO Verse">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -316,7 +316,6 @@ ul.clean{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size
 .home-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
 .home-section h3{margin:0;font-size:17px;line-height:1.25;color:var(--deep)}
 .home-section-head p{margin:3px 0 0;font-size:12px;color:var(--dim)}
-.home-section-head .gold{flex:0 0 auto;width:34px;height:5px;border-radius:999px;background:#ffd166}
 .home-models{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .home-model{overflow:hidden;border:1px solid #dbe7ff;border-radius:19px;background:linear-gradient(180deg,#f8fbff,#fff)}
 .home-model-main{display:block;width:100%;padding:12px 10px 8px;text-align:center}
@@ -769,7 +768,7 @@ if(bt)bt.textContent="Check হচ্ছে...";
  is invisible to Refresh and BPs keep the old data until the app
  is reopened. */
 var APP_VERSION="v6.6";
-var APP_BUILD="2027-01-02-1125";
+var APP_BUILD="2027-01-02-1141";
 /* DATA_DATE (Ali's rule, 19 Dec 2026): the Data Source sheet name is
  date-wise, "TECNO Benchmark BD <date>". Whenever any product is
  added or deleted, or any spec or price changes, set DATA_DATE to
@@ -2030,7 +2029,7 @@ function homeTab(){
  +'</section>';
  h+=homeCardsHtml();
  h+='<section class="home-focus" aria-label="Today\'s Focus"><p class="tag">Today\'s Focus · Sales Technique '+esc(focus.no)+'</p><h3>'+esc(focus.title)+'</h3><p>'+esc(focus.situation)+'</p><button type="button" data-home-tech="'+esc(focus.no)+'">Technique পড়ুন →</button></section>';
- h+='<section class="home-section" aria-label="Featured TECNO models"><div class="home-section-head"><div><h3>Featured TECNO Models</h3><p>Model tap করলে Profile খুলবে</p></div><span class="gold"></span></div><div class="home-models">'
+ h+='<section class="home-section" aria-label="Featured TECNO models"><div class="home-section-head"><div><h3>Featured TECNO Models</h3><p>Model tap করলে Profile খুলবে</p></div></div><div class="home-models">'
  +featured.map(function(i){
  var info=modelInfo(tabs[i]);
  return '<article class="home-model">'+cleanPhoneCard(info.model,info.display,'data-home-model="'+i+'" data-home-target="profile"',"cleanfeat")
